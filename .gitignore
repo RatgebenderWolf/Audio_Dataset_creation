@@ -1,0 +1,28 @@
+# Virtuelle Umgebung
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Aufnahmen / Datensatz gehören nicht ins Repo
+*.wav
+*.cf32
+*.cu8
+*.iq
+Funk_Datensatz/
+
+# Altes Referenzprojekt (nur lokal)
+SRD_PMR446_recorder/
+
+# Claude Code
+.claude/
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store

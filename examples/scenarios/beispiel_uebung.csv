@@ -1,0 +1,7 @@
+nr;phase;funkverkehr;funkstelle;rolle;text;hinweis
+01;Phase 1 — Alarmierung;;Florian Musterstadt;;Tank Musterdorf von Florian Musterstadt — kommen.;Erster Anruf: EMPFÄNGER von SENDER
+02;Phase 1 — Alarmierung;;Tank Musterdorf;;Hier Tank Musterdorf — kommen.;
+03;Phase 1 — Alarmierung;;Florian Musterstadt;;Hier Florian Musterstadt — Achtung Spruch: Brandmeldealarm Musterdorf, Hauptstraße zwo-drei — kommen.;
+04;Phase 1 — Alarmierung;;Tank Musterdorf;;Hier Tank Musterdorf — verstanden, Hauptstraße zwo-drei — ende.;
+05;Phase 2 — Einsatz;;Einsatzleitung Musterdorf;Tank Musterdorf;Florian Musterstadt von Einsatzleitung Musterdorf — Brand aus — kommen.;Rufzeichen gewechselt, gleiche Person wie Tank Musterdorf
+06;Phase 2 — Einsatz;;Florian Musterstadt;;Hier Florian Musterstadt — verstanden, Brand aus — ende.;
