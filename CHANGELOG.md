@@ -2,6 +2,17 @@
 
 Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [0.1.1] – 2026-12-07
+
+Vorbereitung der Veröffentlichung, keine Änderungen am Programmcode.
+
+### Hinzugefügt
+- Lizenz: Apache License 2.0 (`LICENSE`, Copyright Ralf Hörhager); in
+  `pyproject.toml` eingetragen.
+- README: Hinweis auf KI-generierten Code (Claude Code von Anthropic).
+- README: Übersicht der verwendeten Software von Dritten mit Lizenzen
+  (u. a. pyrtlsdr unter GPL-3.0) und Abschnitt „Lizenz“.
+
 ## [0.1.0] – 2026-10-19
 
 Erste Version.

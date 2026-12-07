@@ -1,5 +1,13 @@
 # Funk-Datensatz Recorder
 
+> [!WARNING]
+> **⚠️ Hinweis: KI-generierter Code**
+>
+> Dieses Projekt wurde mit KI (Claude Code von Anthropic) entwickelt. Der
+> Quellcode wurde keinem manuellen Code-Review unterzogen, sondern
+> ausschließlich durch automatisierte Tests (pytest) und praktische Erprobung
+> geprüft. Nutzung auf eigene Verantwortung.
+
 Werkzeug zum **Aufnehmen und Organisieren eines Sprechfunk-Datensatzes** für die
 Evaluierung von Speech-to-Text-Modellen (z. B. Whisper).
 
@@ -99,3 +107,35 @@ tests/                      pytest
 
 Nur **eigenen** Funkverkehr aufzeichnen. Sprecher geben ihr Einverständnis und
 werden im Datensatz ausschließlich pseudonymisiert geführt.
+
+## Verwendete Software von Dritten
+
+Das Projekt enthält **keinen** Quellcode Dritter; die folgenden Pakete werden
+nur als Abhängigkeiten installiert (`requirements.txt` bzw. `apt`) und gehören
+nicht zu diesem Repository. Es gelten die Lizenzen der jeweiligen Projekte.
+
+| Software | Verwendung | Lizenz |
+|---|---|---|
+| [NumPy](https://numpy.org/) | Signalverarbeitung | BSD-3-Clause |
+| [SciPy](https://scipy.org/) | Filter, Resampling, Korrelation | BSD-3-Clause |
+| [python-sounddevice](https://github.com/spatialaudio/python-sounddevice) | Mikrofon / Wiedergabe | MIT |
+| [python-soundfile](https://github.com/bastibe/python-soundfile) | WAV lesen/schreiben (bündelt libsndfile, LGPL-2.1) | BSD-3-Clause |
+| [pyrtlsdr](https://github.com/pyrtlsdr/pyrtlsdr) | Anbindung RTL-SDR | GPL-3.0-or-later |
+| [PySide6 / Qt for Python](https://www.qt.io/qt-for-python) | Oberfläche | LGPL-3.0 (alternativ GPL) |
+| [pytest](https://pytest.org/) | Tests | MIT |
+| [librtlsdr / rtl-sdr](https://osmocom.org/projects/rtl-sdr) (apt) | Treiber RTL-SDR | GPL-2.0-or-later |
+| [PortAudio](https://www.portaudio.com/) (apt) | Audio-Schnittstelle | MIT-artig |
+
+`tools/patch_pyrtlsdr.py` verändert lediglich die lokal installierte Kopie von
+pyrtlsdr (Kompatibilität mit librtlsdr 2.0); es wird kein pyrtlsdr-Code
+weitergegeben.
+
+## Lizenz
+
+Copyright 2026 Ralf Hörhager. Lizenziert unter der
+[Apache License 2.0](LICENSE).
+
+Hinweis: pyrtlsdr steht unter der GPL-3.0. Wer das Programm zusammen mit
+pyrtlsdr **weitergibt** (z. B. als gebündeltes Paket), muss die Bedingungen der
+GPL-3.0 für das Gesamtwerk beachten; Apache-2.0-Code ist mit der GPL-3.0
+kompatibel.
