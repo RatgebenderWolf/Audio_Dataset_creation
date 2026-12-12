@@ -25,7 +25,10 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from .people import CAST_HEADER, SPEAKER_HEADER, Cast, Speaker, load_casts, load_speakers
+from .people import (
+    CAST_HEADER, DEFAULT_CAST, NAMES_HEADER, SPEAKER_HEADER, Cast, Speaker, load_casts,
+    load_speaker_names, load_speakers, next_cast_id, next_speaker_id,
+)
 from .scenario import Scenario, load_scenarios
 from .tables import write_table
 
@@ -107,6 +110,7 @@ class Dataset:
         self.scenarios: dict[str, Scenario] = {}
         self.speakers: dict[str, Speaker] = {}
         self.casts: dict[tuple[str, str], Cast] = {}
+        self.speaker_names: dict[str, str] = {}   # Pseudonym -> Klarname (nur lokal)
         self.errors: list[str] = []
 
     # -- Pfade ---------------------------------------------------------------
@@ -121,6 +125,10 @@ class Dataset:
     @property
     def casts_path(self) -> Path:
         return self.root / "casts.csv"
+
+    @property
+    def speaker_names_path(self) -> Path:
+        return self.root / "sprecher_klarnamen.csv"
 
     @property
     def recordings_dir(self) -> Path:
@@ -162,9 +170,81 @@ class Dataset:
         except TableError as exc:
             self.casts = {}
             self.errors.append(str(exc))
+        try:
+            self.speaker_names = load_speaker_names(self.speaker_names_path)
+        except TableError as exc:
+            self.speaker_names = {}
+            self.errors.append(str(exc))
 
     def casts_for(self, scenario: str) -> list[Cast]:
         return [c for (s, _), c in sorted(self.casts.items()) if s == scenario]
+
+    # -- Sprecher und Rollen (vom Tool gepflegt) ------------------------------
+    def speaker_label(self, speaker: str) -> str:
+        """Anzeigename: „Max (S01)“ – der Klarname kommt nur aus der lokalen Datei."""
+        name = self.speaker_names.get(speaker, "")
+        return f"{name} ({speaker})" if name else speaker
+
+    def add_speaker(self, name: str, geschlecht: str = "", altersgruppe: str = "",
+                    dialektregion: str = "", notiz: str = "") -> str:
+        """Legt einen Sprecher an und gibt die neue ID (S01, S02 …) zurück.
+
+        speakers.csv bekommt nur das Pseudonym und die Metadaten; der Klarname
+        landet ausschließlich in sprecher_klarnamen.csv (per .gitignore
+        ausgeschlossen).
+        """
+        sid = next_speaker_id(self.speakers)
+        rows = [[s.id, s.geschlecht, s.altersgruppe, s.dialektregion, s.notiz]
+                for s in self.speakers.values()]
+        rows.append([sid, geschlecht.strip(), altersgruppe.strip(), dialektregion.strip(),
+                     notiz.strip()])
+        write_table(self.speakers_path, SPEAKER_HEADER, rows)
+        if name.strip():
+            names = dict(self.speaker_names)
+            names[sid] = name.strip()
+            write_table(self.speaker_names_path, NAMES_HEADER, sorted(map(list, names.items())))
+        self.reload()
+        return sid
+
+    def cast_for_role(self, scenario: str, role: str, speaker: str) -> str:
+        """Besetzung, in der *speaker* die Rolle *role* spricht bzw. sprechen würde.
+
+        Hat der Sprecher die Rolle schon in einer Besetzung → diese. Sonst die
+        erste Besetzung, in der die Rolle noch frei ist; gibt es keine, die
+        nächste neue (A, B, C …). So können mehrere Personen dieselbe Rolle
+        aufnehmen, ohne sich gegenseitig zu überschreiben.
+        """
+        casts = self.casts_for(scenario)
+        for cast in casts:
+            if cast.roles.get(role) == speaker:
+                return cast.id
+        for cast in casts:
+            if role not in cast.roles:
+                return cast.id
+        return next_cast_id([c.id for c in casts]) if casts else DEFAULT_CAST
+
+    def assign_role(self, scenario: str, cast_id: str, role: str, speaker: str) -> None:
+        """Trägt *speaker* für *role* in casts.csv ein (leere Vorlagenzeile wird
+        befüllt, sonst eine Zeile angehängt). Bestehende Zuordnungen bleiben."""
+        from .tables import read_table
+
+        rows = []
+        if self.casts_path.exists():
+            for r in read_table(self.casts_path, {"scenario": "szenario", "cast": "besetzung",
+                                                  "speaker": "sprecher", "funkstelle": "rolle"}):
+                rows.append([r.get("szenario", ""), r.get("besetzung", "") or DEFAULT_CAST,
+                             r.get("rolle", ""), r.get("sprecher", "")])
+        for r in rows:
+            if r[0] == scenario and r[1] == cast_id and r[2] == role:
+                if r[3] and r[3] != speaker:
+                    raise ValueError(f"Rolle „{role}“ ist in Besetzung {cast_id} "
+                                     f"schon an {r[3]} vergeben.")
+                r[3] = speaker
+                break
+        else:
+            rows.append([scenario, cast_id, role, speaker])
+        write_table(self.casts_path, CAST_HEADER, rows)
+        self.reload()
 
     # -- Takes ---------------------------------------------------------------
     def list_takes(self, scenario: str, speaker: str, variant: str) -> dict[str, list[Take]]:

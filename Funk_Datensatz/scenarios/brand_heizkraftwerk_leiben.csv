@@ -1,0 +1,38 @@
+nr;phase;funkverkehr;funkstelle;rolle;text;hinweis
+00;Phase 1 — Alarmierung & Ausrücken;;Tank Leiben;Einsatzleiter Leiben;Florian Melk von Tank Leiben — ausgerückt mit eins zu acht zum Einsatz T eins, Heizkraftwerk Leiben, Betriebsstraße zwanzig — kommen.;Eingespieltes Funkgespräch: Anruf und Nachricht in einem Durchgang.
+01;Phase 1 — Alarmierung & Ausrücken;;Florian Melk;Florian Melk;Hier Florian Melk — verstanden, Tank Leiben ausgerückt — ende.;
+02;Phase 1 — Alarmierung & Ausrücken;;Pumpe Leiben;Pumpe Leiben;Florian Melk von Pumpe Leiben — ausgerückt mit eins zu fünf — kommen.;
+03;Phase 1 — Alarmierung & Ausrücken;;Florian Melk;Florian Melk;Hier Florian Melk — verstanden — ende.;
+04;Phase 2 — Eintreffen & Lageerkundung;;Einsatzleitung Leiben;Einsatzleiter Leiben;Florian Melk von Einsatzleitung Leiben — kommen.;Ab Eintreffen meldet sich der Einsatzleiter als „Einsatzleitung + Ort“.
+05;Phase 2 — Eintreffen & Lageerkundung;;Florian Melk;Florian Melk;Hier Florian Melk — kommen.;
+06;Phase 2 — Eintreffen & Lageerkundung;;Einsatzleitung Leiben;Einsatzleiter Leiben;Hier Einsatzleitung Leiben — Lagemeldung: Brand an der Dämmung der Turbine im Maschinenhaus, starke Rauchentwicklung. Ein Mitarbeiter hat mit Feuerlöschern begonnen, Person ist unverletzt und außerhalb des Gebäudes. Ich erhöhe auf Alarmstufe B zwo — kommen.;
+07;Phase 2 — Eintreffen & Lageerkundung;;Florian Melk;Florian Melk;Hier Florian Melk — verstanden, Brand Turbinendämmung, keine Personen in Gefahr, Erhöhung auf B zwo. Ich alarmiere Feuerwehr Lehen und Feuerwehr Klein-Pöchlarn — ende.;
+08;Phase 2 — Eintreffen & Lageerkundung;;Einsatzleitung Leiben;Einsatzleiter Leiben;Atemschutz Tank Leiben von Einsatzleitung Leiben — kommen.;
+09;Phase 2 — Eintreffen & Lageerkundung;;Atemschutz Tank Leiben;Atemschutz Tank Leiben;Hier Atemschutz Tank Leiben — kommen.;
+10;Phase 2 — Eintreffen & Lageerkundung;;Einsatzleitung Leiben;Einsatzleiter Leiben;Hier Einsatzleitung Leiben — Befehl: Mit einem C-Rohr über den Haupteingang zum Maschinenhaus vorgehen, Brandbekämpfung an der Turbine. Achtung, Anlage steht unter Spannung, Abschaltung durch den Betrieb läuft — kommen.;BEFEHL = Auftrag an die Gegenstelle.
+11;Phase 2 — Eintreffen & Lageerkundung;;Atemschutz Tank Leiben;Atemschutz Tank Leiben;Hier Atemschutz Tank Leiben — verstanden, C-Rohr über den Haupteingang, Anlage unter Spannung. Frage Hörbarkeit? — kommen.;
+12;Phase 2 — Eintreffen & Lageerkundung;;Einsatzleitung Leiben;Einsatzleiter Leiben;Hier Einsatzleitung Leiben — Hörbarkeit sehr gut — ende.;Hörbarkeit wird mit „sehr gut“, „brauchbar“ oder „unbrauchbar“ beurteilt.
+13;Phase 3 — Atemschutzeinsatz & Wasserversorgung;;Atemschutzsammelplatz Leiben;Pumpe Leiben;Einsatzleitung Leiben von Atemschutzsammelplatz Leiben — Meldung: Erster Trupp angeschlossen um zwo Uhr zweiundfünfzig, Anfangsdruck dreihundert bar. Zweiter Trupp in Bereitschaft — kommen.;Der Gruppenkommandant der Pumpe führt den Atemschutzsammelplatz und funkt unter diesem Rufnamen.
+14;Phase 3 — Atemschutzeinsatz & Wasserversorgung;;Einsatzleitung Leiben;Einsatzleiter Leiben;Hier Einsatzleitung Leiben — verstanden — ende.;
+15;Phase 3 — Atemschutzeinsatz & Wasserversorgung;;Tank Lehen;Tank Lehen;Einsatzleitung Leiben von Tank Lehen — am Einsatzort eingetroffen, eins zu acht — kommen.;
+16;Phase 3 — Atemschutzeinsatz & Wasserversorgung;;Einsatzleitung Leiben;Einsatzleiter Leiben;Hier Einsatzleitung Leiben — Befehl: Wasserversorgung für Tank Leiben vom Hydranten an der Einfahrt Betriebsstraße herstellen, eine B-Leitung, Länge etwa achtzig Meter — kommen.;
+17;Phase 3 — Atemschutzeinsatz & Wasserversorgung;;Tank Lehen;Tank Lehen;Hier Tank Lehen — verstanden, Hydrant Einfahrt Betriebsstraße, B-Leitung zu Tank Leiben — ende.;
+18;Phase 3 — Atemschutzeinsatz & Wasserversorgung;;Atemschutz Tank Leiben;Atemschutz Tank Leiben;Einsatzleitung Leiben von Atemschutz Tank Leiben — kommen.;
+19;Phase 3 — Atemschutzeinsatz & Wasserversorgung;;Einsatzleitung Leiben;Einsatzleiter Leiben;Hier Einsatzleitung Leiben — warten.;WARTEN = Gegenstelle soll auf Fortsetzung warten, das Gespräch ist damit unterbrochen.
+20;Phase 3 — Atemschutzeinsatz & Wasserversorgung;;Einsatzleitung Leiben;Einsatzleiter Leiben;Atemschutz Tank Leiben von Einsatzleitung Leiben — kommen.;Einsatzleitung eröffnet das Gespräch neu.
+21;Phase 3 — Atemschutzeinsatz & Wasserversorgung;;Atemschutz Tank Leiben;Atemschutz Tank Leiben;Hier Atemschutz Tank Leiben — Meldung: Brandherd an der Turbine erreicht, Brand wird mit Sprühstrahl bekämpft. Dämmung muss abgenommen werden, wir brauchen eine Wärmebildkamera und ein Einreißwerkzeug — kommen.;
+22;Phase 3 — Atemschutzeinsatz & Wasserversorgung;;Einsatzleitung Leiben;Einsatzleiter Leiben;Hier Einsatzleitung Leiben — verstanden, Wärmebildkamera und Einreißwerkzeug kommen mit dem zweiten Trupp — ende.;
+23;Phase 3 — Atemschutzeinsatz & Wasserversorgung;;Einsatzleitung Leiben;Einsatzleiter Leiben;Atemschutzsammelplatz Leiben von Einsatzleitung Leiben — Befehl: Zweiter Trupp geht mit Wärmebildkamera und Einreißhaken zum ersten Trupp vor — kommen.;
+24;Phase 3 — Atemschutzeinsatz & Wasserversorgung;;Atemschutzsammelplatz Leiben;Pumpe Leiben;Hier Atemschutzsammelplatz Leiben — verstanden, zweiter Trupp mit Wärmebildkamera und Einreißhaken — ende.;
+25;Phase 4 — Brand aus & Nachkontrolle;;Atemschutz Tank Leiben;Atemschutz Tank Leiben;Einsatzleitung Leiben von Atemschutz Tank Leiben — Meldung: Brand aus. Dämmung abgenommen, Wärmebildkamera zeigt keine Glutnester mehr. Restdruck hundertvierzig bar, wir treten den Rückzug an — kommen.;
+26;Phase 4 — Brand aus & Nachkontrolle;;Einsatzleitung Leiben;Einsatzleiter Leiben;Hier Einsatzleitung Leiben — verstanden, Brand aus, Rückzug — ende.;
+27;Phase 4 — Brand aus & Nachkontrolle;;Einsatzleitung Leiben;Einsatzleiter Leiben;Florian Melk von Einsatzleitung Leiben — kommen.;
+28;Phase 4 — Brand aus & Nachkontrolle;;Florian Melk;Florian Melk;Hier Florian Melk — kommen.;
+29;Phase 4 — Brand aus & Nachkontrolle;;Einsatzleitung Leiben;Einsatzleiter Leiben;Hier Einsatzleitung Leiben — Meldung: Brand aus um drei Uhr zwölf, ich wiederhole drei Uhr eins-zwo. Maschinenhaus wird belüftet. Feuerwehr Klein-Pöchlarn kann aus der Bereitschaft entlassen werden — kommen.;Ziffern bei Bedarf einzeln mit „ich wiederhole“.
+30;Phase 4 — Brand aus & Nachkontrolle;;Florian Melk;Florian Melk;Hier Florian Melk — verstanden, Brand aus drei Uhr zwölf, Klein-Pöchlarn wird entlassen — ende.;
+31;Phase 4 — Brand aus & Nachkontrolle;;Einsatzleitung Leiben;Einsatzleiter Leiben;Tank Lehen von Einsatzleitung Leiben — Befehl: Wasserversorgung abbauen, danach einrücken — kommen.;
+32;Phase 4 — Brand aus & Nachkontrolle;;Tank Lehen;Tank Lehen;Hier Tank Lehen — verstanden, Wasserversorgung abbauen und einrücken — ende.;
+33;Phase 5 — Einrücken;;Tank Leiben;Einsatzleiter Leiben;Florian Melk von Tank Leiben — Einsatz Heizkraftwerk beendet, Objekt an den Betreiber übergeben, wir rücken ein — kommen.;Nach Einsatzende wieder Fahrzeugrufname statt „Einsatzleitung“.
+34;Phase 5 — Einrücken;;Florian Melk;Florian Melk;Hier Florian Melk — verstanden — ende.;
+35;Phase 5 — Einrücken;;Tank Leiben;Einsatzleiter Leiben;Florian Melk von Tank Leiben — eingerückt, Atemschutzflaschen werden getauscht, Feuerwehr Leiben wieder einsatzbereit um drei Uhr fünfzig — kommen.;
+36;Phase 5 — Einrücken;;Florian Melk;Florian Melk;Hier Florian Melk — verstanden, Leiben einsatzbereit — ende.;

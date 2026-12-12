@@ -24,7 +24,7 @@
 
 ## Ablauf pro Sprecher
 
-1. Szenario, Besetzung, **Sprecher** und **Variante „Standarddeutsch“** wählen.
+1. Szenario, **Sprecher** (neu: „+ Sprecher“), **Rolle** und **Variante „Standarddeutsch“** wählen.
    Das Tool springt automatisch zum ersten fehlenden Spruch.
 2. Pro Funkspruch:
    1. Text lesen (der vorherige Spruch steht als Kontext darüber).
@@ -65,10 +65,11 @@ mit Fehler (✗) nicht.
 * Sprüche können in beliebiger Reihenfolge und an verschiedenen Tagen
   aufgenommen werden – der Fortschritt ergibt sich aus den Dateien.
 
-## Mehrere Besetzungen (später)
+## Mehrere Sprecher und Besetzungen
 
-`casts.csv` kann je Szenario mehrere Besetzungen (`A`, `B`, …) enthalten, z. B.
-um denselben Text von anderen Sprechern aufnehmen zu lassen. Takes werden pro
+Nimmt ein zweiter Sprecher eine Rolle auf, die schon vergeben ist, legt das Tool
+automatisch eine weitere Besetzung (`B`, `C` …) an. Für ein vollständiges Gespräch
+im Export braucht eine Besetzung alle Rollen des Szenarios. Takes werden pro
 Sprecher gespeichert, eine neue Besetzung überschreibt also nichts, und der
 Export erzeugt je Besetzung eigene Gespräche.
 

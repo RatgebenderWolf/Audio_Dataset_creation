@@ -45,18 +45,26 @@ sudo apt install rtl-sdr librtlsdr2 librtlsdr-dev libportaudio2 libxcb-cursor0
 ./run.sh --mock               # ohne Hardware (simulierter Sprecher + Funkstrecke)
 ./run.sh --mock-sdr           # echtes Mikrofon, simulierter SDR
 ./run.sh --dataset ~/anderer_Ordner
+./run.sh --version             # installierte Version anzeigen
 ```
 
-Der Datensatz liegt standardmäßig in **`~/Funk_Datensatz/`** (im Tool änderbar).
+Die laufende Version steht auch im Fenstertitel.
+
+Der Datensatz liegt standardmäßig im Projektordner unter **`Funk_Datensatz/`** (im Tool änderbar).
+Aufnahmen (`recordings/`), Exporte (`export/`) und `speakers.csv` sind per
+`.gitignore` vom Repo ausgeschlossen; die Szenarien in `scenarios/` werden mitversioniert.
 
 ## Kurzablauf
 
-1. **Szenario** als CSV nach `~/Funk_Datensatz/scenarios/` legen
-   (Format: [docs/dateiformate.md](docs/dateiformate.md), Beispiel: [`examples/`](examples/)).
-2. **Sprecher** in `speakers.csv` (pseudonymisiert: S01, S02 …) und
-   **Besetzung** in `casts.csv` (welcher Sprecher welche Rolle spricht) eintragen.
-3. Im Tool Szenario, Sprecher und Variante wählen – der Teleprompter zeigt nur
-   dessen Funksprüche:
+1. **Szenario** als CSV nach `Funk_Datensatz/scenarios/` legen
+   (Format: [docs/dateiformate.md](docs/dateiformate.md), Beispiel: [`examples/`](examples/);
+   neue Szenarien schreiben: [docs/szenarien_erstellen.md](docs/szenarien_erstellen.md)).
+2. **Sprecher** im Tool mit **„+ Sprecher“** anlegen. Der Name bleibt lokal in
+   `sprecher_klarnamen.csv` (nicht gepusht), im Datensatz steht nur das
+   Pseudonym S01, S02 ….
+3. Im Tool Szenario, Sprecher, **Rolle** und Variante wählen. Der Teleprompter
+   zeigt nur die Funksprüche dieser Rolle. Die Besetzung (`casts.csv`) pflegt
+   das Tool beim ersten Aufnehmen selbst:
 
    | Taste | Funktion |
    |---|---|

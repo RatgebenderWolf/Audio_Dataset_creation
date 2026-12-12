@@ -30,6 +30,7 @@ DEFAULT_CAST = "A"
 
 SPEAKER_HEADER = ["sprecher", "geschlecht", "altersgruppe", "dialektregion", "notiz"]
 CAST_HEADER = ["szenario", "besetzung", "rolle", "sprecher"]
+NAMES_HEADER = ["sprecher", "name"]
 
 
 @dataclass(frozen=True)
@@ -83,6 +84,33 @@ def load_speakers(path: Path) -> dict[str, Speaker]:
             notiz=row.get("notiz", ""),
         )
     return speakers
+
+
+def load_speaker_names(path: Path) -> dict[str, str]:
+    """Vertrauliche Zuordnung Pseudonym -> Klarname (nur lokal, nie pushen)."""
+    if not path.exists():
+        return {}
+    return {row["sprecher"]: row.get("name", "")
+            for row in read_table(path) if row.get("sprecher")}
+
+
+def next_speaker_id(existing: list[str] | set[str] | dict) -> str:
+    """Nächste freie ID nach dem Schema S01, S02 …"""
+    n = 1
+    while f"S{n:02d}" in existing:
+        n += 1
+    return f"S{n:02d}"
+
+
+def next_cast_id(existing: list[str]) -> str:
+    """Nächste freie Besetzungs-ID: A, B … Z, dann A2, B2 …"""
+    n = 0
+    while True:
+        letter, rnd = chr(ord("A") + n % 26), n // 26
+        cid = letter if rnd == 0 else f"{letter}{rnd + 1}"
+        if cid not in existing:
+            return cid
+        n += 1
 
 
 def load_casts(path: Path) -> dict[tuple[str, str], Cast]:

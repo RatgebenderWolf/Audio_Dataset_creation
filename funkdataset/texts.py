@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 APP_TITLE = "Funk-Datensatz Recorder"
+APP_TITLE_VERSION = "{title} – Version {version}"
 
 # --- Rechtlicher Hinweis ----------------------------------------------------
 LEGAL_TITLE = "Rechtlicher Hinweis"
@@ -20,8 +21,12 @@ LEGAL_QUIT = "Beenden"
 
 # --- Hauptfenster -------------------------------------------------------------
 LABEL_SCENARIO = "Szenario:"
-LABEL_CAST = "Besetzung:"
 LABEL_SPEAKER = "Sprecher:"
+LABEL_ROLE = "Rolle:"
+BTN_NEW_SPEAKER = "+ Sprecher"
+LABEL_ROLE_ITEM = "{role}  ({n} Sprüche)"
+LABEL_ROLE_MINE = "  ✓ deine Rolle"
+LABEL_ROLE_OTHERS = "  · auch: {who}"
 LABEL_VARIANT = "Variante:"
 VARIANT_NAMES = {"std": "Standarddeutsch", "dial": "Dialekt"}
 LABEL_YOU_SPEAK = "Du sprichst als"
@@ -38,12 +43,11 @@ LABEL_GAIN = "Gain:"
 LABEL_GAIN_AUTO = "Auto"
 LABEL_SQUELCH = "Trägerschwelle:"
 LABEL_DATASET = "Datensatz:"
-LABEL_NO_LINES = "Für diesen Sprecher sind in dieser Besetzung keine Funksprüche eingetragen."
+LABEL_NO_LINES = "Bitte Sprecher und Rolle wählen."
 LABEL_NO_DATA = (
-    "Noch keine Szenarien/Sprecher/Besetzungen vorhanden.\n\n"
-    "Bitte im Datensatz-Ordner ausfüllen:\n"
-    "  scenarios/<szenario>.csv\n  speakers.csv\n  casts.csv\n\n"
-    "und danach „Neu laden“ drücken."
+    "Noch keine Szenarien oder Sprecher vorhanden.\n\n"
+    "Szenarien als CSV nach scenarios/<szenario>.csv legen und „Neu laden“ drücken.\n"
+    "Sprecher mit „+ Sprecher“ anlegen."
 )
 
 IND_CARRIER_ON = "Träger"
@@ -103,3 +107,19 @@ ERR_PLAYBACK = "Wiedergabe nicht möglich:\n{detail}"
 WARN_LOW_DISK = "Wenig freier Speicherplatz ({mb:.0f} MB frei)."
 WARN_DATA_ERRORS = "Beim Laden der Tabellen gab es Probleme:\n\n{details}"
 WARN_CAST = "Hinweise zur Besetzung: {details}"
+
+# --- Sprecher anlegen ---------------------------------------------------------
+SPEAKER_DIALOG_TITLE = "Neuer Sprecher"
+SPEAKER_ID_LABEL = "Pseudonym:"
+SPEAKER_NAME_LABEL = "Name:"
+SPEAKER_NAME_PLACEHOLDER = "z. B. Max"
+SPEAKER_GENDER_LABEL = "Geschlecht:"
+SPEAKER_AGE_LABEL = "Altersgruppe:"
+SPEAKER_REGION_LABEL = "Dialektregion:"
+SPEAKER_REGION_PLACEHOLDER = "z. B. Mostviertel"
+SPEAKER_PRIVACY_NOTE = (
+    "Der Name wird nur lokal in sprecher_klarnamen.csv gespeichert und nicht "
+    "gepusht. Im Datensatz (Dateinamen, Tabellen, Export) steht nur das Pseudonym."
+)
+ERR_SPEAKER = "Sprecher konnte nicht angelegt werden:\n{detail}"
+ERR_ASSIGN = "Rolle konnte nicht zugeordnet werden:\n{detail}"

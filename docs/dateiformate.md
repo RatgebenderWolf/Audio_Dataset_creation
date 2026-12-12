@@ -7,7 +7,7 @@ werden ebenfalls erkannt.
 ## Datensatz-Ordner
 
 ```
-~/Funk_Datensatz/
+Funk_Datensatz/              (im Projektordner)
 ├── scenarios/<szenario>.csv
 ├── speakers.csv
 ├── casts.csv
@@ -41,8 +41,9 @@ sprecher;geschlecht;altersgruppe;dialektregion;notiz
 S01;m;30-39;Mostviertel;
 ```
 
-Nur Pseudonyme – **keine Klarnamen** (die Zuordnung Pseudonym ↔ Person getrennt
-und vertraulich aufbewahren).
+Nur Pseudonyme – **keine Klarnamen**. Die Zuordnung Pseudonym ↔ Person steht
+getrennt in `sprecher_klarnamen.csv` (`sprecher;name`); diese Datei ist per
+`.gitignore` ausgeschlossen und wird nie gepusht.
 
 ## Besetzung: `casts.csv`
 
@@ -52,6 +53,10 @@ hochwasser_donau;A;Florian Melk;S01
 hochwasser_donau;A;Kommando Marbach;S02
 ```
 
+* **Wird vom Tool gepflegt:** Wählt ein Sprecher eine Rolle und nimmt auf, trägt
+  das Tool ihn ein, und zwar in die erste Besetzung, in der die Rolle noch frei ist.
+  Hat schon jemand anderer die Rolle in `A`, landet der neue Sprecher in `B` usw.
+  Von Hand bearbeiten geht weiterhin.
 * `besetzung` leer = `A`. Weitere Besetzungen (`B`, …) für spätere Vergleiche.
 * Zeilen mit leerem `sprecher` gelten als „noch nicht vergeben“.
 * Ein Sprecher kann mehrere Rollen haben; das Tool warnt, wenn er dabei beide

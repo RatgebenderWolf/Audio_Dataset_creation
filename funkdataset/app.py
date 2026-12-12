@@ -9,7 +9,7 @@ from pathlib import Path
 
 from PySide6.QtWidgets import QApplication, QMessageBox
 
-from . import channels, texts
+from . import __version__, channels, texts
 from .capture.mic_capture import MicCapture, SoundDeviceInput
 from .capture.sdr_capture import SdrCapture
 from .dataset.store import Dataset
@@ -26,6 +26,7 @@ def run(argv: list[str] | None = None) -> int:
     parser.add_argument("--mock-sdr", action="store_true", help="Nur den SDR simulieren.")
     parser.add_argument("--mock-mic", action="store_true", help="Nur das Mikrofon simulieren.")
     parser.add_argument("--dataset", type=Path, help="Datensatz-Ordner (sonst zuletzt verwendet).")
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     args = parser.parse_args(argv)
     mock_sdr = args.mock or args.mock_sdr or os.environ.get("FUNKDATASET_MOCK") == "1"
     mock_mic = args.mock or args.mock_mic or os.environ.get("FUNKDATASET_MOCK") == "1"

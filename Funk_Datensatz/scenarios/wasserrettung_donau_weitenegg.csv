@@ -1,0 +1,34 @@
+nr;phase;funkverkehr;funkstelle;rolle;text;hinweis
+00;Phase 1 — Alarmierung & Ausrücken;;Einsatzleitung Leiben;Einsatzleiter Leiben;Zille Leiben und A-Boot Pöchlarn von Einsatzleitung Leiben — Achtung Spruch: Person in der Donau bei Weitenegg, Stromkilometer zwotausendfünfunddreißig, treibt stromabwärts Richtung Emmersdorf. Person trägt eine rote Jacke. Einsatzleitung am Ufer bei der Schiffsanlegestelle Weitenegg — kommen.;Eingespielter Reihenruf mit Funkspruch.
+01;Phase 1 — Alarmierung & Ausrücken;;Zille Leiben;Zille Leiben;Hier Zille Leiben — verstanden, Person in der Donau bei Weitenegg, rote Jacke, treibt Richtung Emmersdorf. Zille wird eingesetzt — ende.;
+02;Phase 1 — Alarmierung & Ausrücken;;A-Boot Pöchlarn;A-Boot Pöchlarn;Hier A-Boot Pöchlarn — verstanden. Wir legen in Pöchlarn ab und fahren stromabwärts, Eintreffen in etwa zwölf Minuten — ende.;
+03;Phase 1 — Alarmierung & Ausrücken;;Wasserrettung Melk 1;Wasserrettung Melk 1;Einsatzleiter Feuerwehr Leiben von Wasserrettung Melk eins — wir sind mit Boot und Strömungsrettern bei der Anlegestelle Emmersdorf. Frage: Sollen wir stromaufwärts suchen? — kommen.;Organisationsübergreifend auf BOS ME.
+04;Phase 1 — Alarmierung & Ausrücken;;Einsatzleitung Leiben;Einsatzleiter Leiben;Hier Einsatzleiter Feuerwehr Leiben — nein, bleiben Sie bei Emmersdorf und sperren Sie die Donau dort mit Ihrem Boot ab. Die Person treibt auf Sie zu — kommen.;
+05;Phase 1 — Alarmierung & Ausrücken;;Wasserrettung Melk 1;Wasserrettung Melk 1;Hier Wasserrettung Melk eins — verstanden, Auffanglinie bei Emmersdorf — ende.;
+06;Phase 2 — Suche auf der Donau;;Zille Leiben;Zille Leiben;Einsatzleitung Leiben von Zille Leiben — Zille im Wasser, Besatzung zwo Mann. Frage: Letzte Sichtung der Person? — kommen.;
+07;Phase 2 — Suche auf der Donau;;Einsatzleitung Leiben;Einsatzleiter Leiben;Hier Einsatzleitung Leiben — letzte Sichtung vor vier Minuten, Flussmitte, Höhe Weitenbachmündung — kommen.;
+08;Phase 2 — Suche auf der Donau;;Zille Leiben;Zille Leiben;Hier Zille Leiben — verstanden, Flussmitte Höhe Weitenbachmündung — ende.;
+09;Phase 2 — Suche auf der Donau;;Einsatzleitung Leiben;Einsatzleiter Leiben;Äskulap Melk von Einsatzleiter Feuerwehr Leiben — kommen.;
+10;Phase 2 — Suche auf der Donau;;Äskulap Melk;Äskulap Melk;Hier Äskulap Melk — kommen.;
+11;Phase 2 — Suche auf der Donau;;Einsatzleitung Leiben;Einsatzleiter Leiben;Hier Einsatzleiter Feuerwehr Leiben — Person in der Donau, Bergung erfolgt voraussichtlich zwischen Weitenegg und Emmersdorf. Bitte an der Anlegestelle Emmersdorf bereitstellen — kommen.;
+12;Phase 2 — Suche auf der Donau;;Äskulap Melk;Äskulap Melk;Hier Äskulap Melk — verstanden, Bereitstellung Anlegestelle Emmersdorf — ende.;
+13;Phase 2 — Suche auf der Donau;;Zille Leiben;Zille Leiben;Achtung wichtige Meldung — hier Zille Leiben: Frachtschiff zu Berg auf Höhe Weitenegg, wir weichen an das linke Ufer aus. Person nicht in Sicht — kommen.;NOTFALL. Gefahr durch Schiffsverkehr.
+14;Phase 2 — Suche auf der Donau;;Einsatzleitung Leiben;Einsatzleiter Leiben;Hier Einsatzleitung Leiben — verstanden, Zille am linken Ufer. Wasserrettung Melk eins, bitte Schifffahrtsaufsicht über die Rettungsleitstelle verständigen lassen — kommen.;
+15;Phase 2 — Suche auf der Donau;;Wasserrettung Melk 1;Wasserrettung Melk 1;Hier Wasserrettung Melk eins — verstanden, Schifffahrtsaufsicht wird verständigt — ende.;
+16;Phase 3 — Sichtung & Rettung;;A-Boot Pöchlarn;A-Boot Pöchlarn;Einsatzleitung Leiben von A-Boot Pöchlarn — Meldung: rote Jacke gesichtet, rechtes Ufer, etwa dreihundert Meter unterhalb der Schiffsanlegestelle Weitenegg. Person hält sich an einem Ast fest — kommen.;
+17;Phase 3 — Sichtung & Rettung;;Einsatzleitung Leiben;Einsatzleiter Leiben;Hier Einsatzleitung Leiben — wiederholen, kommen.;Wegen Motorengeräusch nicht verstanden.
+18;Phase 3 — Sichtung & Rettung;;A-Boot Pöchlarn;A-Boot Pöchlarn;Hier A-Boot Pöchlarn — ich wiederhole: Person gesichtet, rechtes Ufer, dreihundert Meter unterhalb Anlegestelle Weitenegg, hält sich an einem Ast fest. Wir fahren an — kommen.;
+19;Phase 3 — Sichtung & Rettung;;Einsatzleitung Leiben;Einsatzleiter Leiben;Hier Einsatzleitung Leiben — verstanden, A-Boot fährt an. Zille Leiben sichert stromabwärts — ende.;
+20;Phase 3 — Sichtung & Rettung;;Zille Leiben;Zille Leiben;Hier Zille Leiben — verstanden, wir sichern stromabwärts — ende.;
+21;Phase 3 — Sichtung & Rettung;;A-Boot Pöchlarn;A-Boot Pöchlarn;Einsatzleitung Leiben von A-Boot Pöchlarn — Meldung: Person an Bord genommen, ansprechbar, stark unterkühlt, hat Wasser geschluckt. Wir fahren zur Anlegestelle Emmersdorf zum Rettungsdienst — kommen.;
+22;Phase 3 — Sichtung & Rettung;;Einsatzleitung Leiben;Einsatzleiter Leiben;Hier Einsatzleitung Leiben — verstanden, Person gerettet, Übergabe Anlegestelle Emmersdorf — ende.;
+23;Phase 3 — Sichtung & Rettung;;Einsatzleitung Leiben;Einsatzleiter Leiben;Äskulap Melk von Einsatzleiter Feuerwehr Leiben — Person gerettet, ansprechbar, stark unterkühlt, Verdacht auf Wasser in der Lunge. A-Boot Pöchlarn legt in etwa fünf Minuten in Emmersdorf an — kommen.;
+24;Phase 3 — Sichtung & Rettung;;Äskulap Melk;Äskulap Melk;Hier Äskulap Melk — verstanden, wir fordern zusätzlich den Notarzt an — ende.;
+25;Phase 4 — Übergabe & Einsatzende;;Äskulap Melk;Äskulap Melk;Einsatzleiter Feuerwehr Leiben von Äskulap Melk — Patient übernommen. Frage: Name und Alter bekannt? — kommen.;
+26;Phase 4 — Übergabe & Einsatzende;;Einsatzleitung Leiben;Einsatzleiter Leiben;Hier Einsatzleiter Feuerwehr Leiben — laut Begleitperson Name Wieser, ich buchstabiere: Wilhelm – Ida – Emil – Siegfried – Emil – Richard. Alter sechzehn Jahre, ich wiederhole eins-sechs — kommen.;
+27;Phase 4 — Übergabe & Einsatzende;;Äskulap Melk;Äskulap Melk;Hier Äskulap Melk — verstanden, Wieser, sechzehn Jahre — ende.;
+28;Phase 4 — Übergabe & Einsatzende;;Einsatzleitung Leiben;Einsatzleiter Leiben;Wasserrettung Melk eins von Einsatzleiter Feuerwehr Leiben — Person gerettet, Auffanglinie Emmersdorf kann aufgelöst werden. Danke für die Unterstützung — kommen.;
+29;Phase 4 — Übergabe & Einsatzende;;Wasserrettung Melk 1;Wasserrettung Melk 1;Hier Wasserrettung Melk eins — verstanden, wir rücken ein — ende.;
+30;Phase 4 — Übergabe & Einsatzende;;Einsatzleitung Leiben;Einsatzleiter Leiben;Zille Leiben und A-Boot Pöchlarn von Einsatzleitung Leiben — Einsatz beendet, Boote bergen und einrücken — kommen.;
+31;Phase 4 — Übergabe & Einsatzende;;Zille Leiben;Zille Leiben;Hier Zille Leiben — verstanden — ende.;
+32;Phase 4 — Übergabe & Einsatzende;;A-Boot Pöchlarn;A-Boot Pöchlarn;Hier A-Boot Pöchlarn — verstanden — ende.;

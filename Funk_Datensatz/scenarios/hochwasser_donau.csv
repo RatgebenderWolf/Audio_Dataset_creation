@@ -1,0 +1,75 @@
+nr;phase;funkverkehr;funkstelle;rolle;text;hinweis
+00;Vorspann — Lagedurchsage;;Florian Melk;Florian Melk;Alle Funkstellen von Florian Melk — Durchsage: Die Donau führt Hochwasser, Pegel steigend. Mit Hochwassereinsätzen entlang der Donau ist zu rechnen. Funkdisziplin einhalten, Sprechzeit kurz halten — ende.;"DURCHSAGE = Sammelruf an alle Stellen; keine Einzelantwort erforderlich."
+01;Phase 1 — Alarmierung & Ausrücken;;Florian Melk;Florian Melk;Kommando Marbach von Florian Melk — kommen.;Erster Anruf nach Schema „EMPFÄNGER von SENDER“. KOMMEN = Aufforderung zu antworten.
+02;Phase 1 — Alarmierung & Ausrücken;;Kommando Marbach;Kommando Marbach;Hier Kommando Marbach — kommen.;Antwort und alle Folgesprüche beginnen mit „HIER + eigenem Rufzeichen“.
+03;Phase 1 — Alarmierung & Ausrücken;;Florian Melk;Florian Melk;Hier Florian Melk — Achtung Spruch: Einsatzauftrag Hochwasser an der Donau, Marbach, Donaustraße. Mehrere Keller unter Wasser, eine Person in einem überfluteten Haus eingeschlossen gemeldet. Stichwort Hochwasser groß. Sie übernehmen die Einsatzleitung — kommen.;ACHTUNG SPRUCH = ein wörtlich mitzuschreibender Funkspruch folgt.
+04;Phase 1 — Alarmierung & Ausrücken;;Kommando Marbach;Kommando Marbach;Hier Kommando Marbach — verstanden, Hochwasser Donaustraße Marbach. Wir übernehmen die Einsatzleitung und rücken aus — ende.;VERSTANDEN = Empfangsbestätigung. ENDE = Funkgespräch beendet.
+05;Phase 1 — Alarmierung & Ausrücken;;Tank Marbach;Tank Marbach;Florian Melk von Tank Marbach — ausgerückt mit eins zu fünf — kommen.;
+06;Phase 1 — Alarmierung & Ausrücken;;Florian Melk;Florian Melk;Hier Florian Melk — verstanden, eins zu fünf ausgerückt — ende.;
+07;Phase 1 — Alarmierung & Ausrücken;;Pumpe Klein-Pöchlarn;Pumpe Klein-Pöchlarn;Florian Melk von Pumpe Klein-Pöchlarn — ausgerückt mit eins zu fünf, Anfahrt Marbach — kommen.;
+08;Phase 1 — Alarmierung & Ausrücken;;Florian Melk;Florian Melk;Hier Florian Melk — verstanden — ende.;
+09;Phase 2 — Eintreffen & Lageerkundung;;Einsatzleitung Marbach;Kommando Marbach;Florian Melk von Einsatzleitung Marbach — kommen.;Ab Übernahme der Leitung meldet sich das Kommando als „Einsatzleitung + Ort“.
+10;Phase 2 — Eintreffen & Lageerkundung;;Florian Melk;Florian Melk;Hier Florian Melk — kommen.;
+11;Phase 2 — Eintreffen & Lageerkundung;;Einsatzleitung Marbach;Kommando Marbach;Hier Einsatzleitung Marbach — Frage schreibbereit? — kommen.;FRAGE SCHREIBBEREIT = Aufforderung, sich zum Mitschreiben bereitzumachen.
+12;Phase 2 — Eintreffen & Lageerkundung;;Florian Melk;Florian Melk;Hier Florian Melk — schreibbereit — kommen.;
+13;Phase 2 — Eintreffen & Lageerkundung;;Einsatzleitung Marbach;Kommando Marbach;Hier Einsatzleitung Marbach — Lagemeldung: Drei Häuser in der Donaustraße mit überfluteten Kellern, Pegel weiter steigend. Eine Person im Obergeschoss von Donaustraße vierzehn eingeschlossen, ich wiederhole eins - vier Erdgeschoss steht unter Wasser. Ich fordere nach: ein Boot zur Menschenrettung und eine weitere Pumpe — kommen.;
+14;Phase 2 — Eintreffen & Lageerkundung;;Florian Melk;Florian Melk;Hier Florian Melk — verstanden, drei Keller überflutet, eine Person eingeschlossen Donaustraße vierzehn, nachgefordert ein Boot und eine Pumpe. Ich alarmiere — ende.;
+15;Phase 2 — Eintreffen & Lageerkundung;;Florian Melk;Florian Melk;A-Boot Pöchlarn von Florian Melk — kommen.;
+16;Phase 2 — Eintreffen & Lageerkundung;;A-Boot Pöchlarn;A-Boot Pöchlarn;Hier A-Boot Pöchlarn — kommen.;
+17;Phase 2 — Eintreffen & Lageerkundung;;Florian Melk;Florian Melk;Hier Florian Melk — Achtung Spruch: Einsatzauftrag Menschenrettung bei Hochwasser, Marbach, Donaustraße vierzehn, ich wiederhole eins-vier, Person im Obergeschoss. Die Einsatzleitung hat Einsatzleitung Marbach — kommen.;
+18;Phase 2 — Eintreffen & Lageerkundung;;A-Boot Pöchlarn;A-Boot Pöchlarn;Hier A-Boot Pöchlarn — verstanden, Menschenrettung Donaustraße vierzehn Marbach. Wir rücken aus mit Boot, Mannschaft eins zu vier — ende.;
+19;Phase 3 — Keller auspumpen & Hochwasserschutz;;Einsatzleitung Marbach;Kommando Marbach;Tank Marbach von Einsatzleitung Marbach — kommen.;
+20;Phase 3 — Keller auspumpen & Hochwasserschutz;;Tank Marbach;Tank Marbach;Hier Tank Marbach — kommen.;
+21;Phase 3 — Keller auspumpen & Hochwasserschutz;;Einsatzleitung Marbach;Kommando Marbach;Hier Einsatzleitung Marbach — Befehl: Keller Donaustraße zehn und zwölf auspumpen, ich wiederhole eins null und eins zwo, zwo Tauchpumpen einsetzen. Standort melden, sobald in Stellung — kommen.;Bei Ziffern wird „Zwo“ statt „Zwei“ gesprochen.
+22;Phase 3 — Keller auspumpen & Hochwasserschutz;;Tank Marbach;Tank Marbach;Hier Tank Marbach — verstanden, Keller Donaustraße zehn und zwölf, zwo Tauchpumpen — ende.;
+23;Phase 3 — Keller auspumpen & Hochwasserschutz;;Einsatzleitung Marbach;Kommando Marbach;Pumpe Klein-Pöchlarn von Einsatzleitung Marbach — kommen.;
+24;Phase 3 — Keller auspumpen & Hochwasserschutz;;Pumpe Klein-Pöchlarn;Pumpe Klein-Pöchlarn;Hier Pumpe Klein-Pöchlarn — kommen.;
+25;Phase 3 — Keller auspumpen & Hochwasserschutz;;Einsatzleitung Marbach;Kommando Marbach;Hier Einsatzleitung Marbach — Befehl: Sandsackdamm entlang der Uferpromenade zum Schutz der Häuser errichten — kommen.;
+26;Phase 3 — Keller auspumpen & Hochwasserschutz;;Pumpe Klein-Pöchlarn;Pumpe Klein-Pöchlarn;Hier Pumpe Klein-Pöchlarn — verstanden, Sandsackdamm Uferpromenade. Frage: Wo ist die Sandsack-Übernahmestelle? — kommen.;
+27;Phase 3 — Keller auspumpen & Hochwasserschutz;;Einsatzleitung Marbach;Kommando Marbach;Hier Einsatzleitung Marbach — Übernahmestelle ist der Parkplatz an der Schiffsanlegestelle — kommen.;
+28;Phase 3 — Keller auspumpen & Hochwasserschutz;;Pumpe Klein-Pöchlarn;Pumpe Klein-Pöchlarn;Hier Pumpe Klein-Pöchlarn — verstanden — ende.;
+29;Phase 3 — Keller auspumpen & Hochwasserschutz;;Einsatzleitung Marbach;Kommando Marbach;Tank Marbach von Einsatzleitung Marbach — Frage Standort? — kommen.;FRAGE STANDORT = Aufforderung zur Bekanntgabe des Standorts.
+30;Phase 3 — Keller auspumpen & Hochwasserschutz;;Tank Marbach;Tank Marbach;Hier Tank Marbach — Standort Donaustraße zehn, in Stellung, Pumpen laufen — kommen.;
+31;Phase 3 — Keller auspumpen & Hochwasserschutz;;Einsatzleitung Marbach;Kommando Marbach;Hier Einsatzleitung Marbach — verstanden — ende.;
+32;Phase 4 — Menschenrettung (Notfall / Vorrangverkehr);;A-Boot Pöchlarn;A-Boot Pöchlarn;Einsatzleitung Marbach von A-Boot Pöchlarn — am Einsatzort eingetroffen — kommen.;
+33;Phase 4 — Menschenrettung (Notfall / Vorrangverkehr);;Einsatzleitung Marbach;Kommando Marbach;Hier Einsatzleitung Marbach — verstanden. Befehl: Menschenrettung Donaustraße eins-vier, Person im Obergeschoss, männlich, etwa siebzig Jahre. Zufahrt über die Donaustraße wegen Strömung nicht möglich — Anfahrt über die Uferseite — kommen.;
+34;Phase 4 — Menschenrettung (Notfall / Vorrangverkehr);;A-Boot Pöchlarn;A-Boot Pöchlarn;Hier A-Boot Pöchlarn — verstanden, Menschenrettung Donaustraße vier, Anfahrt Uferseite — kommen.;Absichtlich falsch verstanden („vier“ statt „eins-vier“).
+35;Phase 4 — Menschenrettung (Notfall / Vorrangverkehr);;Einsatzleitung Marbach;Kommando Marbach;Hier Einsatzleitung Marbach — falsch verstanden, ich wiederhole: die Hausnummer lautet eins-vier — Donaustraße eins-vier — kommen.;FALSCH VERSTANDEN, ICH WIEDERHOLE = Korrektur nach einem Missverständnis.
+36;Phase 4 — Menschenrettung (Notfall / Vorrangverkehr);;A-Boot Pöchlarn;A-Boot Pöchlarn;Hier A-Boot Pöchlarn — verstanden, Donaustraße eins-vier, Anfahrt Uferseite — ende.;
+37;Phase 4 — Menschenrettung (Notfall / Vorrangverkehr);;A-Boot Pöchlarn;A-Boot Pöchlarn;Achtung wichtige Meldung — alle Funkstellen, hier A-Boot Pöchlarn: Pegel steigt rasch, Erdgeschoss Donaustraße eins-vier vollständig unter Wasser. Person muss sofort gerettet werden. Wir gehen mit dem Boot vor — kommen.;NOTFALL. ACHTUNG WICHTIGE MELDUNG = Unterbrechung des laufenden Verkehrs bei Gefahr in Verzug.
+38;Phase 4 — Menschenrettung (Notfall / Vorrangverkehr);;Einsatzleitung Marbach;Kommando Marbach;Hier Einsatzleitung Marbach — verstanden, Menschenrettung hat Vorrang, Rettungsdienst wird bereitgestellt — kommen.;NOTFALL
+39;Phase 4 — Menschenrettung (Notfall / Vorrangverkehr);;A-Boot Pöchlarn;A-Boot Pöchlarn;Hier A-Boot Pöchlarn — verstanden — ende.;NOTFALL
+40;Phase 4 — Menschenrettung (Notfall / Vorrangverkehr);;A-Boot Pöchlarn;A-Boot Pöchlarn;Einsatzleitung Marbach von A-Boot Pöchlarn — kommen.;
+41;Phase 4 — Menschenrettung (Notfall / Vorrangverkehr);;Einsatzleitung Marbach;Kommando Marbach;Hier Einsatzleitung Marbach — kommen.;
+42;Phase 4 — Menschenrettung (Notfall / Vorrangverkehr);;A-Boot Pöchlarn;A-Boot Pöchlarn;Hier A-Boot Pöchlarn — Meldung: Person aus Donaustraße eins-vier gerettet, ansprechbar, leicht unterkühlt. Wir bringen sie zur Sammelstelle Schiffsanlegestelle und übergeben an den Rettungsdienst — kommen.;
+43;Phase 4 — Menschenrettung (Notfall / Vorrangverkehr);;Einsatzleitung Marbach;Kommando Marbach;Hier Einsatzleitung Marbach — verstanden, Person gerettet, Übergabe an Rettungsdienst Schiffsanlegestelle — ende.;
+44;Phase 4 — Menschenrettung (Notfall / Vorrangverkehr);;Einsatzleitung Marbach;Kommando Marbach;Florian Melk von Einsatzleitung Marbach — kommen.;
+45;Phase 4 — Menschenrettung (Notfall / Vorrangverkehr);;Florian Melk;Florian Melk;Hier Florian Melk — kommen.;
+46;Phase 4 — Menschenrettung (Notfall / Vorrangverkehr);;Einsatzleitung Marbach;Kommando Marbach;Hier Einsatzleitung Marbach — Frage schreibbereit? — kommen.;
+47;Phase 4 — Menschenrettung (Notfall / Vorrangverkehr);;Florian Melk;Florian Melk;Hier Florian Melk — schreibbereit — kommen.;
+48;Phase 4 — Menschenrettung (Notfall / Vorrangverkehr);;Einsatzleitung Marbach;Kommando Marbach;Hier Einsatzleitung Marbach — Person aus Donaustraße eins-vier gerettet und an den Rettungsdienst übergeben. Name des Geretteten — ich buchstabiere: Heinrich – Ulrich – Berta – Emil – Richard – Theodor. Name lautet Hubert. Rettungsleitstelle Leo verständigen — kommen.;ICH BUCHSTABIERE = Einzelbuchstaben des österr. Buchstabieralphabets.
+49;Phase 4 — Menschenrettung (Notfall / Vorrangverkehr);;Florian Melk;Florian Melk;Hier Florian Melk — verstanden, Person Hubert gerettet, Rettungsleitstelle wird verständigt — ende.;
+50;Phase 4 — Menschenrettung (Notfall / Vorrangverkehr);;Äskulap Melk;Äskulap Melk;Einsatzleitung Marbach von Äskulap Melk — kommen.;
+51;Phase 4 — Menschenrettung (Notfall / Vorrangverkehr);;Einsatzleitung Marbach;Kommando Marbach;Hier Einsatzleitung Marbach — kommen.;
+52;Phase 4 — Menschenrettung (Notfall / Vorrangverkehr);;Äskulap Melk;Äskulap Melk;Hier Äskulap Melk — wir übernehmen die gerettete Person an der Schiffsanlegestelle, Versorgung läuft — kommen.;
+53;Phase 4 — Menschenrettung (Notfall / Vorrangverkehr);;Einsatzleitung Marbach;Kommando Marbach;Hier Einsatzleitung Marbach — verstanden — ende.;
+54;Phase 5 — Ablöse & Einsatzende;;Einsatzleitung Marbach;Kommando Marbach;Florian Melk von Einsatzleitung Marbach — kommen.;
+55;Phase 5 — Ablöse & Einsatzende;;Florian Melk;Florian Melk;Hier Florian Melk — kommen.;
+56;Phase 5 — Ablöse & Einsatzende;;Einsatzleitung Marbach;Kommando Marbach;Hier Einsatzleitung Marbach — Lagemeldung: Person gerettet und übergeben, Keller werden ausgepumpt, Sandsackdamm steht, Pegel stagniert. Lage unter Kontrolle. Mannschaft seit mehreren Stunden im Einsatz — ich fordere Ablöse an — kommen.;
+57;Phase 5 — Ablöse & Einsatzende;;Florian Melk;Florian Melk;Hier Florian Melk — verstanden, Lage unter Kontrolle, Ablöse wird disponiert — kommen.;
+58;Phase 5 — Ablöse & Einsatzende;;Einsatzleitung Marbach;Kommando Marbach;Hier Einsatzleitung Marbach — verstanden — ende.;
+59;Phase 5 — Ablöse & Einsatzende;;Florian Melk;Florian Melk;Kommando Persenbeug von Florian Melk — kommen.;
+60;Phase 5 — Ablöse & Einsatzende;;Kommando Persenbeug;Kommando Persenbeug;Hier Kommando Persenbeug — kommen.;
+61;Phase 5 — Ablöse & Einsatzende;;Florian Melk;Florian Melk;Hier Florian Melk — Achtung Spruch: Einsatzauftrag Ablöse Hochwassereinsatz Marbach, Donaustraße. Übernahme von der Einsatzleitung Marbach — kommen.;
+62;Phase 5 — Ablöse & Einsatzende;;Kommando Persenbeug;Kommando Persenbeug;Hier Kommando Persenbeug — verstanden, Ablöse Marbach Donaustraße. Wir rücken aus mit Kommando und Pumpe Persenbeug — ende.;
+63;Phase 5 — Ablöse & Einsatzende;;Kommando Persenbeug;Kommando Persenbeug;Einsatzleitung Marbach von Kommando Persenbeug — am Einsatzort eingetroffen, bereit zur Übernahme — kommen.;
+64;Phase 5 — Ablöse & Einsatzende;;Einsatzleitung Marbach;Kommando Marbach;Hier Einsatzleitung Marbach — verstanden. Übergabe: Keller Donaustraße zehn und zwölf, ich wiederhole eins-null und eins-zwo, nahezu leergepumpt, Haus eins-vier evakuiert, Sandsackdamm an der Uferpromenade hält, Pegel stagniert. Die Einsatzleitung geht an Kommando Persenbeug — kommen.;
+65;Phase 5 — Ablöse & Einsatzende;;Einsatzleitung Persenbeug;Kommando Persenbeug;Hier Einsatzleitung Persenbeug — verstanden, Einsatzleitung übernommen — ende.;Mit der Übernahme wechselt das Rufzeichen auf „Einsatzleitung Persenbeug“.
+66;Phase 5 — Ablöse & Einsatzende;;Einsatzleitung Persenbeug;Kommando Persenbeug;Florian Melk von Einsatzleitung Persenbeug — Einsatzleitung Hochwasser Marbach ab sofort bei Einsatzleitung Persenbeug — kommen.;
+67;Phase 5 — Ablöse & Einsatzende;;Florian Melk;Florian Melk;Hier Florian Melk — verstanden, Einsatzleitung Persenbeug — ende.;
+68;Phase 5 — Ablöse & Einsatzende;;Kommando Marbach;Kommando Marbach;Florian Melk von Kommando Marbach — Einsatz für Feuerwehr Marbach beendet, wir rücken ein — kommen.;
+69;Phase 5 — Ablöse & Einsatzende;;Florian Melk;Florian Melk;Hier Florian Melk — verstanden, eingerückt — ende.;
+70;Phase 5 — Ablöse & Einsatzende;;Tank Marbach;Tank Marbach;Florian Melk von Tank Marbach — Keller leergepumpt, wir rücken ein — kommen.;
+71;Phase 5 — Ablöse & Einsatzende;;Florian Melk;Florian Melk;Hier Florian Melk — verstanden, eingerückt — ende.;
+72;Phase 5 — Ablöse & Einsatzende;;A-Boot Pöchlarn;A-Boot Pöchlarn;Florian Melk von A-Boot Pöchlarn — Boot geborgen, wir rücken ein — kommen.;
+73;Phase 5 — Ablöse & Einsatzende;;Florian Melk;Florian Melk;Hier Florian Melk — verstanden, eingerückt — ende.;

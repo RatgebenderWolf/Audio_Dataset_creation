@@ -4,7 +4,8 @@ Spalten (Kopfzeile, Reihenfolge egal; * = Pflicht):
 
     nr*          Spruchnummer, eindeutig (z. B. 00, 01, …)
     phase        Abschnitt im Skript (z. B. „Phase 1 — Alarmierung“)
-    funkverkehr  Gesprächs-ID; leer = automatisch (ein Funkverkehr endet mit „ende“)
+    funkverkehr  Gesprächs-ID; leer = automatisch (ein Funkverkehr endet mit „ende“,
+                 folgende „Hier …“-Quittungen gehören noch dazu)
     funkstelle*  Rufzeichen, mit dem der Spruch gesendet wird
     rolle        Wer physisch spricht (Funkgerät/Fahrzeug); leer = funkstelle.
                  Beispiel: „Einsatzleitung Marbach“ wird von der Rolle
@@ -25,6 +26,9 @@ from .tables import TableError, read_table
 
 _ID_RE = re.compile(r"^[A-Za-z0-9_-]+$")
 _ENDE_RE = re.compile(r"\bende\W*$", re.IGNORECASE)
+# Antwortspruch („Hier …“): eröffnet nie einen neuen Funkverkehr, z. B. die
+# einzelnen Quittungen nach einem Sammelruf („Hier Pumpe Lehen — verstanden — ende.“)
+_ANSWER_RE = re.compile(r"^\W*hier\b", re.IGNORECASE)
 
 ALIASES = {
     "nummer": "nr", "nr.": "nr",
@@ -80,7 +84,9 @@ def _derive_funkverkehre(texts: list[str], given: list[str]) -> list[str]:
     """Füllt fehlende Funkverkehr-IDs.
 
     Ist die Spalte komplett leer, wird automatisch nummeriert: ein neuer
-    Funkverkehr beginnt nach jedem Spruch, der mit „ende“ schließt. Sind nur
+    Funkverkehr beginnt nach jedem Spruch, der mit „ende“ schließt – außer der
+    nächste Spruch ist eine Antwort („Hier …“, etwa die weiteren Quittungen
+    eines Sammelrufs), dann gehört er noch zum selben Funkverkehr. Sind nur
     einzelne Zellen leer, wird der Wert der vorherigen Zeile übernommen.
     """
     if any(given):
@@ -91,7 +97,7 @@ def _derive_funkverkehre(texts: list[str], given: list[str]) -> list[str]:
         return out
     out, n, new = [], 0, True
     for text in texts:
-        if new:
+        if new and not (n and _ANSWER_RE.search(text)):
             n += 1
             new = False
         out.append(f"FV{n:02d}")

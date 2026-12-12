@@ -2,6 +2,46 @@
 
 Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [0.1.2] – 2026-12-13
+
+### Hinzugefügt
+- 13 Funk-Szenarien in `Funk_Datensatz/scenarios/` (522 Funksprüche) samt
+  Besetzungsvorlage `casts.csv`.
+- Referenzszenario `lkwbrand_gefahrgut_leiben` mit nur zwei Parteien (Florian
+  Melk, Einsatzleiter Leiben), mit zwei Sprechern aufnehmbar. Es deckt alle
+  Spalten und die meisten Funkverfahren ab (u. a. Achtung Spruch, buchstabieren
+  mit „nochmals“, ich berichtige, warten, falsch verstanden, Hörbarkeit).
+- `docs/szenarien_erstellen.md`: Leitfaden für KI und Menschen zum Schreiben neuer
+  Szenarien. Teil 1 enthält die Funkregeln (NÖ Funksprechordnung, Funkordnung
+  aus dem Funklehrgang), Teil 2 den Aufbau der vorhandenen Szenarien.
+- Vertrauliche Zuordnung Pseudonym ↔ Klarname in
+  `Funk_Datensatz/sprecher_klarnamen.csv` (per `.gitignore` ausgeschlossen).
+- Programmversion im Fenstertitel („Funk-Datensatz Recorder – Version 0.1.2“)
+  und über `./run.sh --version`.
+
+### Geändert
+- Der Datensatz liegt standardmäßig im Projektordner unter `Funk_Datensatz/`
+  (statt `~/Funk_Datensatz/`).
+- `.gitignore`: Aufnahmen (`recordings/`), Exporte (`export/`),
+  `speakers.csv` und `sprecher_klarnamen.csv` werden nicht versioniert; die
+  Funk-Szenarien in `Funk_Datensatz/scenarios/` und `casts.csv` schon.
+- Neue Auswahl im Tool: **Szenario → Sprecher → Rolle → Variante**. Die
+  Besetzungsauswahl entfällt. Der Teleprompter zeigt die Sprüche der gewählten Rolle.
+- Knopf **„+ Sprecher“** legt einen Sprecher direkt im Tool an: Name, Geschlecht,
+  Altersgruppe, Dialektregion. Das Pseudonym (S01, S02 …) wird automatisch
+  vergeben, der Name nur lokal in `sprecher_klarnamen.csv` gespeichert. In den
+  Auswahllisten erscheint „Name (S01)“.
+- `casts.csv` wird beim ersten Aufnehmen einer Rolle automatisch befüllt. Gibt
+  es die Rolle schon mit einem anderen Sprecher, wird eine neue Besetzung (B, C …)
+  angelegt. Die Rollenliste zeigt „✓ deine Rolle“ bzw. „auch: …“.
+
+### Behoben
+- Automatische Funkverkehr-Erkennung: Quittungen nach einem Sammelruf
+  („Hier Pumpe Lehen — verstanden — ende.“) bilden keinen eigenen
+  Funkverkehr mehr, sondern gehören zum Sammelruf.
+- Szenarien: Ziffern in Rufnamen im Label ausgeschrieben
+  („Polizei Pöchlarn eins“, „Wasserrettung Melk eins“).
+
 ## [0.1.1] – 2026-12-07
 
 Vorbereitung der Veröffentlichung, keine Änderungen am Programmcode.

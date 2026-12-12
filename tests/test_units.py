@@ -38,6 +38,19 @@ def test_scenario_loading_and_auto_funkverkehr(scenario_file):
     assert sc.line("04").funkstelle == "Einsatzleitung Marbach"
 
 
+def test_auto_funkverkehr_sammelruf_quittungen(tmp_path):
+    p = tmp_path / "sammelruf.csv"
+    p.write_text(
+        "nr;funkstelle;text\n"
+        "01;Einsatzleitung Leiben;Alle Funkstellen von Einsatzleitung Leiben — Durchsage — ende.\n"
+        "02;Pumpe Lehen;Hier Pumpe Lehen — verstanden — ende.\n"
+        "03;Tank Leiben;Hier Tank Leiben — verstanden — ende.\n"
+        "04;Florian Melk;Tank Leiben von Florian Melk — kommen.\n"
+        "05;Tank Leiben;Hier Tank Leiben — kommen.\n", encoding="utf-8")
+    sc = load_scenario(p)
+    assert [l.funkverkehr for l in sc.lines] == ["FV01", "FV01", "FV01", "FV02", "FV02"]
+
+
 def test_scenario_comma_separated_with_bom(tmp_path):
     p = tmp_path / "komma.csv"
     p.write_text("﻿Nr,Funkstelle,Funkspruch\n1,A,Hallo kommen.\n2,B,Hier B ende.\n",
@@ -156,3 +169,55 @@ def test_detect_carrier():
     iq[config.IQ_SAMPLE_RATE // 2: config.IQ_SAMPLE_RATE] = 0.5
     _, span = qc.detect_carrier(iq, -40.0)
     assert span == pytest.approx((0.5, 1.0), abs=0.011)
+
+
+def _dataset_with_scenario(tmp_path):
+    from funkdataset.dataset.store import Dataset
+    ds = Dataset(tmp_path / "ds")
+    ds.ensure_layout()
+    (ds.scenarios_dir / "uebung.csv").write_text(SCENARIO, encoding="utf-8")
+    ds.reload()
+    return ds
+
+
+def test_add_speaker_keeps_name_local(tmp_path):
+    ds = _dataset_with_scenario(tmp_path)
+    assert ds.add_speaker("Max", geschlecht="m", dialektregion="Mostviertel") == "S01"
+    assert ds.add_speaker("Anna") == "S02"
+    assert list(ds.speakers) == ["S01", "S02"]
+    assert ds.speakers["S01"].dialektregion == "Mostviertel"
+    assert "Max" not in ds.speakers_path.read_text(encoding="utf-8")
+    assert ds.speaker_names == {"S01": "Max", "S02": "Anna"}
+    assert ds.speaker_label("S01") == "Max (S01)"
+
+
+def test_cast_for_role_and_assign(tmp_path):
+    ds = _dataset_with_scenario(tmp_path)
+    maxi, anna = ds.add_speaker("Max"), ds.add_speaker("Anna")
+    # noch keine Besetzung -> A
+    assert ds.cast_for_role("uebung", "Florian Melk", maxi) == "A"
+    ds.assign_role("uebung", "A", "Florian Melk", maxi)
+    # Anna will dieselbe Rolle -> A ist belegt -> B
+    assert ds.cast_for_role("uebung", "Florian Melk", anna) == "B"
+    # andere Rolle ist in A noch frei
+    assert ds.cast_for_role("uebung", "Kommando Marbach", anna) == "A"
+    ds.assign_role("uebung", "B", "Florian Melk", anna)
+    assert ds.casts[("uebung", "A")].roles == {"Florian Melk": maxi}
+    assert ds.casts[("uebung", "B")].roles == {"Florian Melk": anna}
+    # Max behält seine Besetzung
+    assert ds.cast_for_role("uebung", "Florian Melk", maxi) == "A"
+    with pytest.raises(ValueError):
+        ds.assign_role("uebung", "A", "Florian Melk", anna)
+
+
+def test_assign_role_fills_template_row(tmp_path):
+    ds = _dataset_with_scenario(tmp_path)
+    sid = ds.add_speaker("Max")
+    ds.casts_path.write_text("szenario;besetzung;rolle;sprecher\r\n"
+                             "uebung;A;Florian Melk;\r\nuebung;A;Kommando Marbach;\r\n",
+                             encoding="utf-8")
+    ds.reload()
+    ds.assign_role("uebung", "A", "Kommando Marbach", sid)
+    rows = ds.casts_path.read_text(encoding="utf-8").splitlines()
+    assert rows == ["szenario;besetzung;rolle;sprecher", "uebung;A;Florian Melk;",
+                    f"uebung;A;Kommando Marbach;{sid}"]

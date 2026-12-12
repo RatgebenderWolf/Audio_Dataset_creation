@@ -1,0 +1,40 @@
+nr;phase;funkverkehr;funkstelle;rolle;text;hinweis
+00;Phase 1 — Lage & Sperre;;Einsatzleitung Leiben;Einsatzleiter Leiben;Polizei Pöchlarn eins von Einsatzleiter Feuerwehr Leiben — kommen.;Organisationsübergreifend auf BOS ME. Einsatz nach Unwetter, Hangrutschung auf die Bundesstraße drei.
+01;Phase 1 — Lage & Sperre;;Polizei Pöchlarn 1;Polizei Pöchlarn 1;Hier Polizei Pöchlarn eins — kommen.;
+02;Phase 1 — Lage & Sperre;;Einsatzleitung Leiben;Einsatzleiter Leiben;Hier Einsatzleiter Feuerwehr Leiben — Lagemeldung: Hangrutschung auf der Bundesstraße drei zwischen Weitenegg und Ebersdorf, Fahrbahn auf etwa dreißig Metern verlegt. Keine Fahrzeuge verschüttet. Der Hang ist weiter in Bewegung. Wir brauchen eine Totalsperre und eine Umleitung — kommen.;
+03;Phase 1 — Lage & Sperre;;Polizei Pöchlarn 1;Polizei Pöchlarn 1;Hier Polizei Pöchlarn eins — verstanden. Vorschlag: PKW über Leiben und Mampasberg nach Lehen, LKW über drei komma fünf Tonnen großräumig über die Donaubrücke Melk — kommen.;
+04;Phase 1 — Lage & Sperre;;Einsatzleitung Leiben;Einsatzleiter Leiben;Hier Einsatzleiter Feuerwehr Leiben — einverstanden. Wir stellen Lotsen bei der Abzweigung Leiben in Weitenegg und bei der Kreuzung im Ortszentrum Leiben. Sie übernehmen die Sperre in Lehen — kommen.;
+05;Phase 1 — Lage & Sperre;;Polizei Pöchlarn 1;Polizei Pöchlarn 1;Hier Polizei Pöchlarn eins — verstanden, Lotsen Weitenegg und Ortszentrum Leiben durch Feuerwehr, Sperre Lehen durch Polizei — ende.;
+06;Phase 1 — Lage & Sperre;;Einsatzleitung Leiben;Einsatzleiter Leiben;Lotse Weitenegg und Lotse Leiben von Einsatzleitung Leiben — kommen.;REIHENRUF
+07;Phase 1 — Lage & Sperre;;Lotse Weitenegg;Lotse Weitenegg;Hier Lotse Weitenegg — kommen.;
+08;Phase 1 — Lage & Sperre;;Lotse Leiben;Lotse Leiben;Hier Lotse Leiben — kommen.;
+09;Phase 1 — Lage & Sperre;;Einsatzleitung Leiben;Einsatzleiter Leiben;Hier Einsatzleitung Leiben — Befehl: Lotse Weitenegg sperrt die Bundesstraße drei bei der Abzweigung Leiben Richtung Osten und leitet PKW nach Leiben ab. LKW über drei komma fünf Tonnen zurück Richtung Emmersdorf. Lotse Leiben leitet im Ortszentrum Richtung Mampasberg weiter — kommen.;
+10;Phase 1 — Lage & Sperre;;Lotse Weitenegg;Lotse Weitenegg;Hier Lotse Weitenegg — verstanden, Sperre Abzweigung Leiben, PKW nach Leiben, LKW zurück Richtung Emmersdorf — ende.;
+11;Phase 1 — Lage & Sperre;;Lotse Leiben;Lotse Leiben;Hier Lotse Leiben — verstanden, Ortszentrum, Umleitung Richtung Mampasberg — ende.;
+12;Phase 2 — Umleitungsbetrieb;;Lotse Leiben;Lotse Leiben;Einsatzleitung Leiben von Lotse Leiben — Meldung: Ein Sattelzug ist trotz Sperre nach Leiben eingefahren und steht jetzt im Ortszentrum. Er kommt um die Kurve Richtung Mampasberg nicht herum — kommen.;
+13;Phase 2 — Umleitungsbetrieb;;Einsatzleitung Leiben;Einsatzleiter Leiben;Hier Einsatzleitung Leiben — wiederholen, kommen.;WIEDERHOLEN, KOMMEN = Aufforderung, die letzte Nachricht zu wiederholen.
+14;Phase 2 — Umleitungsbetrieb;;Lotse Leiben;Lotse Leiben;Hier Lotse Leiben — ich wiederhole: Sattelzug im Ortszentrum Leiben, kommt Richtung Mampasberg nicht weiter — kommen.;
+15;Phase 2 — Umleitungsbetrieb;;Einsatzleitung Leiben;Einsatzleiter Leiben;Hier Einsatzleitung Leiben — verstanden. Sattelzug anhalten und den Verkehr an ihm vorbei leiten, ich verständige die Polizei — ende.;
+16;Phase 2 — Umleitungsbetrieb;;Einsatzleitung Leiben;Einsatzleiter Leiben;Polizei Pöchlarn eins von Einsatzleiter Feuerwehr Leiben — ein Sattelzug ist in Leiben eingefahren und steht im Ortszentrum. Wir benötigen eine Streife, um ihn zurück zur Bundesstraße drei zu begleiten — kommen.;
+17;Phase 2 — Umleitungsbetrieb;;Polizei Pöchlarn 1;Polizei Pöchlarn 1;Hier Polizei Pöchlarn eins — verstanden, Streife kommt. Frage Kennzeichen? — kommen.;
+18;Phase 2 — Umleitungsbetrieb;;Einsatzleitung Leiben;Einsatzleiter Leiben;Hier Einsatzleiter Feuerwehr Leiben — warten.;
+19;Phase 2 — Umleitungsbetrieb;;Einsatzleitung Leiben;Einsatzleiter Leiben;Lotse Leiben von Einsatzleitung Leiben — Frage: Kennzeichen des Sattelzuges? — kommen.;
+20;Phase 2 — Umleitungsbetrieb;;Lotse Leiben;Lotse Leiben;Hier Lotse Leiben — ausländisches Kennzeichen, ich buchstabiere: Paula – Siegfried, drei, sieben, vier, Wilhelm, Xaver — kommen.;
+21;Phase 2 — Umleitungsbetrieb;;Einsatzleitung Leiben;Einsatzleiter Leiben;Hier Einsatzleitung Leiben — verstanden — ende.;
+22;Phase 2 — Umleitungsbetrieb;;Einsatzleitung Leiben;Einsatzleiter Leiben;Polizei Pöchlarn eins von Einsatzleiter Feuerwehr Leiben — Kennzeichen: P S, drei, sieben, vier, W X — kommen.;
+23;Phase 2 — Umleitungsbetrieb;;Polizei Pöchlarn 1;Polizei Pöchlarn 1;Hier Polizei Pöchlarn eins — verstanden, P S drei sieben vier W X — ende.;
+24;Phase 2 — Umleitungsbetrieb;;Einsatzleitung Leiben;Einsatzleiter Leiben;Lotse Weitenegg von Einsatzleitung Leiben — Frage Standort? — kommen.;FRAGE STANDORT = Aufforderung zur Bekanntgabe des Standorts.
+25;Phase 2 — Umleitungsbetrieb;;Lotse Weitenegg;Lotse Weitenegg;Hier Lotse Weitenegg — Standort Abzweigung Leiben, Bundesstraße drei, beim Wegweiser. Rückstau Richtung Emmersdorf etwa fünfhundert Meter — kommen.;
+26;Phase 2 — Umleitungsbetrieb;;Einsatzleitung Leiben;Einsatzleiter Leiben;Hier Einsatzleitung Leiben — verstanden. LKW schon vor dem Rückstau anhalten, ein zweites Warnschild Richtung Emmersdorf aufstellen — kommen.;
+27;Phase 2 — Umleitungsbetrieb;;Lotse Weitenegg;Lotse Weitenegg;Hier Lotse Weitenegg — verstanden, zweites Warnschild Richtung Emmersdorf — ende.;
+28;Phase 3 — Hangsicherung & Freigabe;;Polizei Pöchlarn 1;Polizei Pöchlarn 1;Einsatzleiter Feuerwehr Leiben von Polizei Pöchlarn eins — Meldung: Sattelzug wurde zurück zur Bundesstraße drei begleitet und fährt über Melk. Die Straßenmeisterei ist mit einem Radlader und dem Geologen unterwegs, Eintreffen in etwa vierzig Minuten — kommen.;
+29;Phase 3 — Hangsicherung & Freigabe;;Einsatzleitung Leiben;Einsatzleiter Leiben;Hier Einsatzleiter Feuerwehr Leiben — verstanden, Straßenmeisterei in vierzig Minuten — ende.;
+30;Phase 3 — Hangsicherung & Freigabe;;Lotse Weitenegg;Lotse Weitenegg;Achtung wichtige Meldung — Einsatzleitung Leiben von Lotse Weitenegg: Es kommt weiteres Material vom Hang, Steine rollen bis auf die Gegenfahrbahn. Niemand darf sich im Bereich der Rutschung aufhalten — kommen.;NOTFALL. ACHTUNG WICHTIGE MELDUNG = Unterbrechung bei Gefahr in Verzug.
+31;Phase 3 — Hangsicherung & Freigabe;;Einsatzleitung Leiben;Einsatzleiter Leiben;Hier Einsatzleitung Leiben — verstanden, Sperrbereich wird auf hundert Meter beidseitig erweitert. Alle Kräfte verlassen sofort den Bereich der Rutschung — ende.;NOTFALL
+32;Phase 3 — Hangsicherung & Freigabe;;Einsatzleitung Leiben;Einsatzleiter Leiben;Polizei Pöchlarn eins von Einsatzleiter Feuerwehr Leiben — Meldung: Hang weiter in Bewegung, Sperre bleibt bis auf Weiteres aufrecht. Wir halten die Umleitung über Leiben bis zur Freigabe durch den Geologen — kommen.;
+33;Phase 3 — Hangsicherung & Freigabe;;Polizei Pöchlarn 1;Polizei Pöchlarn 1;Hier Polizei Pöchlarn eins — verstanden, Sperre bis auf Weiteres — ende.;
+34;Phase 3 — Hangsicherung & Freigabe;;Polizei Pöchlarn 1;Polizei Pöchlarn 1;Einsatzleiter Feuerwehr Leiben von Polizei Pöchlarn eins — Meldung: Der Geologe hat die Fahrspur Richtung Melk freigegeben, die Fahrspur zum Hang bleibt gesperrt. Ampelregelung durch die Straßenmeisterei ab neunzehn Uhr — kommen.;
+35;Phase 3 — Hangsicherung & Freigabe;;Einsatzleitung Leiben;Einsatzleiter Leiben;Hier Einsatzleiter Feuerwehr Leiben — verstanden, ab neunzehn Uhr Ampelregelung durch Straßenmeisterei, Umleitung über Leiben wird dann aufgehoben — ende.;
+36;Phase 3 — Hangsicherung & Freigabe;;Einsatzleitung Leiben;Einsatzleiter Leiben;Lotse Weitenegg und Lotse Leiben von Einsatzleitung Leiben — Meldung: Ab neunzehn Uhr übernimmt die Straßenmeisterei mit einer Ampel. Danach Umleitung abbauen und zum Feuerwehrhaus einrücken — kommen.;Eingespielter Reihenruf.
+37;Phase 3 — Hangsicherung & Freigabe;;Lotse Weitenegg;Lotse Weitenegg;Hier Lotse Weitenegg — verstanden — ende.;
+38;Phase 3 — Hangsicherung & Freigabe;;Lotse Leiben;Lotse Leiben;Hier Lotse Leiben — verstanden — ende.;

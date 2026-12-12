@@ -28,14 +28,15 @@ from PySide6.QtWidgets import (
     QProgressBar, QPushButton, QSizePolicy, QSlider, QSplitter, QVBoxLayout, QWidget,
 )
 
-from .. import channels, config, playback, texts
+from .. import __version__, channels, config, playback, texts
 from ..capture.mic_capture import MicCapture, list_input_devices
 from ..capture.sdr_capture import SdrCapture
-from ..dataset.people import Cast, check_cast
+from ..dataset.people import Cast, check_cast, next_speaker_id
 from ..dataset.scenario import Line, Scenario
 from ..dataset.store import ERROR, MISSING, OK, WARN, Dataset, Take, line_status
 from ..session import RecordingSession, SessionError
 from ..settings import Settings
+from .speaker_dialog import SpeakerDialog
 
 STATUS_COLORS = {OK: "#2e7d32", WARN: "#b26a00", ERROR: "#c62828", MISSING: "#757575"}
 
@@ -92,7 +93,7 @@ class MainWindow(QMainWindow):
         self._finish_thread: threading.Thread | None = None
         self._valid_gains = sdr.valid_gains_db() or [0.0]
 
-        self.setWindowTitle(texts.APP_TITLE)
+        self.setWindowTitle(texts.APP_TITLE_VERSION.format(title=texts.APP_TITLE, version=__version__))
         self.resize(1400, 820)
         self._build_ui()
         self._build_shortcuts()
@@ -114,23 +115,28 @@ class MainWindow(QMainWindow):
         # --- Auswahlzeile ---------------------------------------------------
         top = QHBoxLayout()
         self._scenario_box = QComboBox()
-        self._cast_box = QComboBox()
         self._speaker_box = QComboBox()
+        self._new_speaker_btn = QPushButton(texts.BTN_NEW_SPEAKER)
+        self._new_speaker_btn.clicked.connect(self._new_speaker)
+        self._role_box = QComboBox()
         self._variant_box = QComboBox()
         for key in config.VARIANTS:
             self._variant_box.addItem(texts.VARIANT_NAMES[key], key)
         for label, box, stretch in (
             (texts.LABEL_SCENARIO, self._scenario_box, 3),
-            (texts.LABEL_CAST, self._cast_box, 0),
             (texts.LABEL_SPEAKER, self._speaker_box, 2),
+            (None, self._new_speaker_btn, 0),
+            (texts.LABEL_ROLE, self._role_box, 3),
             (texts.LABEL_VARIANT, self._variant_box, 1),
         ):
-            top.addWidget(QLabel(label))
-            box.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToContents)
+            if label:
+                top.addWidget(QLabel(label))
+            if isinstance(box, QComboBox):
+                box.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToContents)
             top.addWidget(box, stretch)
         self._scenario_box.currentIndexChanged.connect(self._on_scenario_changed)
-        self._cast_box.currentIndexChanged.connect(self._on_cast_changed)
-        self._speaker_box.currentIndexChanged.connect(self._on_selection_changed)
+        self._speaker_box.currentIndexChanged.connect(self._on_speaker_changed)
+        self._role_box.currentIndexChanged.connect(self._on_selection_changed)
         self._variant_box.currentIndexChanged.connect(self._on_selection_changed)
 
         self._progress = QProgressBar()
@@ -483,61 +489,115 @@ class MainWindow(QMainWindow):
         self._variant_box.setCurrentIndex(
             max(0, self._variant_box.findData(self._settings.get("variant", "std"))))
         self._loading = False
-        self._fill_casts(initial)
+        self._fill_speakers(initial)
 
     def _scenario(self) -> Scenario | None:
         return self._ds.scenarios.get(self._scenario_box.currentData() or "")
 
-    def _cast(self) -> Cast | None:
-        sc = self._scenario()
-        if sc is None:
-            return None
-        return self._ds.casts.get((sc.id, self._cast_box.currentData() or ""))
+    def _speaker(self) -> str:
+        return self._speaker_box.currentData() or ""
 
-    def _fill_casts(self, initial: bool = False) -> None:
-        self._loading = True
-        sc = self._scenario()
-        want = self._cast_box.currentData() or self._settings.get("cast", "A")
-        self._cast_box.clear()
-        if sc is not None:
-            for cast in self._ds.casts_for(sc.id):
-                self._cast_box.addItem(cast.id, cast.id)
-        idx = self._cast_box.findData(want)
-        if self._cast_box.count():
-            self._cast_box.setCurrentIndex(max(0, idx))
-        self._loading = False
-        self._fill_speakers(initial)
+    def _role(self) -> str:
+        return self._role_box.currentData() or ""
+
+    def _cast(self) -> Cast | None:
+        """Besetzung für Szenario + Rolle + Sprecher (automatisch gewählt).
+
+        Existiert sie noch nicht, wird sie nur im Speicher angelegt; in
+        casts.csv landet die Zuordnung erst beim ersten Aufnehmen.
+        """
+        sc, role, speaker = self._scenario(), self._role(), self._speaker()
+        if sc is None or not role or not speaker:
+            return None
+        cid = self._ds.cast_for_role(sc.id, role, speaker)
+        existing = self._ds.casts.get((sc.id, cid))
+        cast = Cast(sc.id, cid, dict(existing.roles) if existing else {})
+        cast.roles[role] = speaker
+        return cast
 
     def _fill_speakers(self, initial: bool = False) -> None:
         self._loading = True
-        cast = self._cast()
         want = self._speaker_box.currentData() or self._settings.get("speaker", "")
         self._speaker_box.clear()
-        if cast is not None:
-            for spk in cast.speakers:
-                info = self._ds.speakers.get(spk)
-                region = f" – {info.dialektregion}" if info and info.dialektregion else ""
-                roles = ", ".join(sorted(cast.roles_of(spk)))
-                self._speaker_box.addItem(f"{spk}{region}  ({roles})", spk)
+        for spk, info in sorted(self._ds.speakers.items()):
+            region = f" – {info.dialektregion}" if info.dialektregion else ""
+            self._speaker_box.addItem(f"{self._ds.speaker_label(spk)}{region}", spk)
         idx = self._speaker_box.findData(want)
         if self._speaker_box.count():
             self._speaker_box.setCurrentIndex(max(0, idx))
         self._loading = False
-        sc = self._scenario()
-        problems = check_cast(sc, cast, self._ds.speakers) if (sc and cast) else []
+        self._fill_roles(initial)
+
+    def _fill_roles(self, initial: bool = False) -> None:
+        self._loading = True
+        sc, speaker = self._scenario(), self._speaker()
+        want = self._role_box.currentData() or self._settings.get("role", "")
+        self._role_box.clear()
+        if sc is not None:
+            for role in sc.roles():
+                self._role_box.addItem(self._role_text(sc, role, speaker), role)
+        idx = self._role_box.findData(want)
+        if self._role_box.count():
+            self._role_box.setCurrentIndex(max(0, idx))
+        self._loading = False
+        self._on_selection_changed(jump_to_missing=True)
+
+    def _role_text(self, sc: Scenario, role: str, speaker: str) -> str:
+        """„Florian Melk  (12 Sprüche)  ✓ deine Rolle  · auch: Anna (S02)“"""
+        holders = {c.roles[role] for c in self._ds.casts_for(sc.id) if role in c.roles}
+        text = texts.LABEL_ROLE_ITEM.format(role=role, n=len(sc.lines_for_roles({role})))
+        if speaker in holders:
+            text += texts.LABEL_ROLE_MINE
+        others = sorted(h for h in holders if h != speaker)
+        if others:
+            text += texts.LABEL_ROLE_OTHERS.format(
+                who=", ".join(self._ds.speaker_label(o) for o in others))
+        return text
+
+    def _refresh_role_labels(self) -> None:
+        """Rollentexte („✓ deine Rolle“) aktualisieren, Auswahl bleibt."""
+        sc, speaker = self._scenario(), self._speaker()
+        if sc is None:
+            return
+        for i in range(self._role_box.count()):
+            role = self._role_box.itemData(i)
+            self._role_box.setItemText(i, self._role_text(sc, role, speaker))
+
+    def _update_cast_warning(self) -> None:
+        sc, cast, speaker = self._scenario(), self._cast(), self._speaker()
+        problems = []
+        if sc and cast:
+            problems = [p for p in check_cast(sc, cast, self._ds.speakers)
+                        if speaker in p and "beide Seiten" in p]
         self._cast_warning.setText(texts.WARN_CAST.format(details="  ·  ".join(problems)))
         self._cast_warning.setVisible(bool(problems))
-        self._on_selection_changed(jump_to_missing=True)
+
+    def _new_speaker(self) -> None:
+        if self._session.recording or self._finishing:
+            return
+        dlg = SpeakerDialog(next_speaker_id(self._ds.speakers), self)
+        if dlg.exec() != SpeakerDialog.DialogCode.Accepted:
+            return
+        try:
+            sid = self._ds.add_speaker(**dlg.values())
+        except (OSError, ValueError) as exc:
+            QMessageBox.critical(self, texts.ERR_TITLE, texts.ERR_SPEAKER.format(detail=exc))
+            return
+        self._settings.set("speaker", sid)
+        self._speaker_box.blockSignals(True)
+        self._speaker_box.clear()
+        self._speaker_box.blockSignals(False)
+        self._fill_speakers()
 
     @Slot()
     def _on_scenario_changed(self) -> None:
         if not self._loading:
-            self._fill_casts()
+            self._fill_roles()
 
     @Slot()
-    def _on_cast_changed(self) -> None:
+    def _on_speaker_changed(self) -> None:
         if not self._loading:
-            self._fill_speakers()
+            self._fill_roles()
 
     @Slot()
     def _on_selection_changed(self, *_args, jump_to_missing: bool = True) -> None:
@@ -545,15 +605,15 @@ class MainWindow(QMainWindow):
             return
         if self._session.recording or self._finishing:
             return
-        sc, cast = self._scenario(), self._cast()
-        speaker = self._speaker_box.currentData() or ""
+        sc, speaker, role = self._scenario(), self._speaker(), self._role()
         variant = self._variant_box.currentData() or "std"
         self._settings.set("scenario", sc.id if sc else "")
-        self._settings.set("cast", cast.id if cast else "A")
         self._settings.set("speaker", speaker)
+        self._settings.set("role", role)
         self._settings.set("variant", variant)
+        self._update_cast_warning()
 
-        self._lines = sc.lines_for_roles(cast.roles_of(speaker)) if (sc and cast and speaker) else []
+        self._lines = sc.lines_for_roles({role}) if (sc and speaker and role) else []
         self._refresh_takes()
         self._line_list.blockSignals(True)
         self._line_list.clear()
@@ -642,7 +702,7 @@ class MainWindow(QMainWindow):
         line = self._current_line()
         sc = self._scenario()
         if line is None or sc is None:
-            no_data = not self._ds.scenarios or not self._ds.casts
+            no_data = not self._ds.scenarios or not self._ds.speakers
             self._meta_label.setText("")
             self._prev_label.setText("")
             self._role_label.setText("")
@@ -751,8 +811,19 @@ class MainWindow(QMainWindow):
             return
         playback.stop()
         sc, cast, line = self._scenario(), self._cast(), self._current_line()
+        if cast is None:
+            return
+        speaker, role = self._speaker(), self._role()
+        stored = self._ds.casts.get((sc.id, cast.id))
+        if stored is None or stored.roles.get(role) != speaker:
+            try:   # erste Aufnahme dieser Rolle: Zuordnung in casts.csv festhalten
+                self._ds.assign_role(sc.id, cast.id, role, speaker)
+            except (OSError, ValueError) as exc:
+                QMessageBox.critical(self, texts.ERR_TITLE, texts.ERR_ASSIGN.format(detail=exc))
+                return
+            self._refresh_role_labels()
         try:
-            self._session.start(sc.id, line, self._speaker_box.currentData(),
+            self._session.start(sc.id, line, speaker,
                                 self._variant_box.currentData(), cast.id)
         except (SessionError, OSError) as exc:
             QMessageBox.critical(self, texts.ERR_TITLE, texts.ERR_RECORD.format(detail=exc))
@@ -827,8 +898,8 @@ class MainWindow(QMainWindow):
             "font-size: 18pt; font-weight: bold;"
             + (" background: #c62828; color: white;" if rec else "")
         )
-        for w in (self._prev_btn, self._next_btn, self._scenario_box, self._cast_box,
-                  self._speaker_box, self._variant_box, self._reload_btn, self._line_list,
+        for w in (self._prev_btn, self._next_btn, self._scenario_box, self._role_box,
+                  self._speaker_box, self._new_speaker_btn, self._variant_box, self._reload_btn, self._line_list,
                   self._take_box, self._mic_box, self._channel_box):
             w.setEnabled(not busy)
         for w in (self._play_mic_btn, self._play_sdr_btn, self._reject_btn):

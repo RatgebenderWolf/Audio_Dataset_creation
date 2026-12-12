@@ -7,7 +7,6 @@ dagegen in :mod:`funkdataset.settings`.
 
 from __future__ import annotations
 
-import os
 from pathlib import Path
 
 # --- SDR / Empfang ---------------------------------------------------------
@@ -76,5 +75,8 @@ EXPORT_FADE_SECONDS = 0.005
 EXPORT_SEED = 42
 
 # --- Datensatz -------------------------------------------------------------
-DEFAULT_DATASET_DIR = Path(os.path.expanduser("~/Funk_Datensatz"))
+# Im Projektordner; Audios/Exporte sind per .gitignore ausgeschlossen,
+# die Szenarien (scenarios/*.csv) werden mitversioniert.
+PROJECT_DIR = Path(__file__).resolve().parent.parent
+DEFAULT_DATASET_DIR = PROJECT_DIR / "Funk_Datensatz"
 VARIANTS = ("std", "dial")     # Standarddeutsch, Dialekt
