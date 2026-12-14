@@ -13,7 +13,7 @@ LEGAL_TEXT = (
     "in den meisten Ländern (u. a. Österreich/Deutschland: Fernmeldegeheimnis) "
     "nicht erlaubt.\n\n"
     "Für die Aufnahme von Sprechern ist deren Einverständnis einzuholen; "
-    "Sprecher werden im Datensatz nur pseudonymisiert (S01, S02 …) geführt."
+    "Sprecher werden im Datensatz nur anonymisiert über ihre Teilnehmer-ID (01, 02 …) geführt."
 )
 LEGAL_CHECKBOX = "Verstanden – ich zeichne nur eigenen Funkverkehr mit Einverständnis der Sprecher auf."
 LEGAL_ACCEPT = "Fortfahren"
@@ -21,6 +21,12 @@ LEGAL_QUIT = "Beenden"
 
 # --- Hauptfenster -------------------------------------------------------------
 LABEL_SCENARIO = "Szenario:"
+LABEL_SCENARIO_ITEM = "{sid}  ({lines} Sprüche, {words} Wörter)"
+LABEL_SCENARIO_COVERAGE = "  · {taken}/{total} Rollen besetzt"
+TIP_SCENARIO_COVERAGE = (
+    "Grün: jede Rolle ist mindestens einmal besetzt · Gelb: ein Teil der Rollen "
+    "ist besetzt · ohne Punkt: noch nichts aufgenommen"
+)
 LABEL_SPEAKER = "Sprecher:"
 LABEL_ROLE = "Rolle:"
 BTN_NEW_SPEAKER = "+ Sprecher"
@@ -110,16 +116,17 @@ WARN_CAST = "Hinweise zur Besetzung: {details}"
 
 # --- Sprecher anlegen ---------------------------------------------------------
 SPEAKER_DIALOG_TITLE = "Neuer Sprecher"
-SPEAKER_ID_LABEL = "Pseudonym:"
+SPEAKER_ID_LABEL = "Teilnehmer-ID:"
 SPEAKER_NAME_LABEL = "Name:"
 SPEAKER_NAME_PLACEHOLDER = "z. B. Max"
 SPEAKER_GENDER_LABEL = "Geschlecht:"
 SPEAKER_AGE_LABEL = "Altersgruppe:"
 SPEAKER_REGION_LABEL = "Dialektregion:"
 SPEAKER_REGION_PLACEHOLDER = "z. B. Mostviertel"
+SPEAKER_CHOOSE_PLACEHOLDER = "bitte wählen"
 SPEAKER_PRIVACY_NOTE = (
     "Der Name wird nur lokal in sprecher_klarnamen.csv gespeichert und nicht "
-    "gepusht. Im Datensatz (Dateinamen, Tabellen, Export) steht nur das Pseudonym."
+    "gepusht. Im Datensatz (Dateinamen, Tabellen, Export) steht nur die Teilnehmer-ID."
 )
 ERR_SPEAKER = "Sprecher konnte nicht angelegt werden:\n{detail}"
 ERR_ASSIGN = "Rolle konnte nicht zugeordnet werden:\n{detail}"

@@ -48,7 +48,7 @@ README_TEXT = """Funk-Datensatz
 
 scenarios/   Ein Übungsskript pro Datei (CSV, Semikolon, UTF-8).
              Spalten: nr;phase;funkverkehr;funkstelle;rolle;text;hinweis
-speakers.csv Sprecher, pseudonymisiert (S01, S02 …) – keine Klarnamen.
+speakers.csv Teilnehmer, anonymisiert (Teilnehmer-ID 01, 02 …) – keine Klarnamen.
 casts.csv    Besetzung: szenario;besetzung;rolle;sprecher
 recordings/  Aufnahmen (vom Tool verwaltet – nicht von Hand umbenennen).
 export/      Zusammengesetzte Gespräche mit Labels (python -m funkdataset.export).
@@ -110,7 +110,7 @@ class Dataset:
         self.scenarios: dict[str, Scenario] = {}
         self.speakers: dict[str, Speaker] = {}
         self.casts: dict[tuple[str, str], Cast] = {}
-        self.speaker_names: dict[str, str] = {}   # Pseudonym -> Klarname (nur lokal)
+        self.speaker_names: dict[str, str] = {}   # Teilnehmer-ID -> Klarname (nur lokal)
         self.errors: list[str] = []
 
     # -- Pfade ---------------------------------------------------------------
@@ -179,17 +179,30 @@ class Dataset:
     def casts_for(self, scenario: str) -> list[Cast]:
         return [c for (s, _), c in sorted(self.casts.items()) if s == scenario]
 
+    def role_coverage(self, scenario: str) -> tuple[int, int]:
+        """(besetzte Rollen, Rollen gesamt) eines Szenarios.
+
+        Eine Rolle gilt als besetzt, wenn sie in irgendeiner Besetzung
+        (casts.csv) einer Person zugeordnet ist.
+        """
+        sc = self.scenarios.get(scenario)
+        if sc is None:
+            return 0, 0
+        roles = set(sc.roles())
+        taken = {r for c in self.casts_for(scenario) for r in c.roles} & roles
+        return len(taken), len(roles)
+
     # -- Sprecher und Rollen (vom Tool gepflegt) ------------------------------
     def speaker_label(self, speaker: str) -> str:
-        """Anzeigename: „Max (S01)“ – der Klarname kommt nur aus der lokalen Datei."""
+        """Anzeigename: „Max (Teilnehmer 01)“ – der Klarname kommt nur aus der lokalen Datei."""
         name = self.speaker_names.get(speaker, "")
-        return f"{name} ({speaker})" if name else speaker
+        return f"{name} (Teilnehmer {speaker})" if name else f"Teilnehmer {speaker}"
 
     def add_speaker(self, name: str, geschlecht: str = "", altersgruppe: str = "",
                     dialektregion: str = "", notiz: str = "") -> str:
-        """Legt einen Sprecher an und gibt die neue ID (S01, S02 …) zurück.
+        """Legt eine Person an und gibt die neue Teilnehmer-ID (01, 02 …) zurück.
 
-        speakers.csv bekommt nur das Pseudonym und die Metadaten; der Klarname
+        speakers.csv bekommt nur die Teilnehmer-ID und die Metadaten; der Klarname
         landet ausschließlich in sprecher_klarnamen.csv (per .gitignore
         ausgeschlossen).
         """

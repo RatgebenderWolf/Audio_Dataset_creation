@@ -2,13 +2,16 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import numpy as np
 import pytest
 
 from funkdataset import config, qc
 from funkdataset.capture.stream_recorder import Block, StreamRecorder
-from funkdataset.dataset.people import check_cast, load_casts, load_speakers
+from funkdataset.dataset.people import check_cast, load_casts, load_speakers, next_speaker_id
 from funkdataset.dataset.scenario import load_scenario
+from funkdataset.dataset.store import Dataset
 from funkdataset.dataset.tables import TableError
 from funkdataset.dsp.demod import cu8_to_iq, iq_to_cu8
 
@@ -182,13 +185,62 @@ def _dataset_with_scenario(tmp_path):
 
 def test_add_speaker_keeps_name_local(tmp_path):
     ds = _dataset_with_scenario(tmp_path)
-    assert ds.add_speaker("Max", geschlecht="m", dialektregion="Mostviertel") == "S01"
-    assert ds.add_speaker("Anna") == "S02"
-    assert list(ds.speakers) == ["S01", "S02"]
-    assert ds.speakers["S01"].dialektregion == "Mostviertel"
+    assert ds.add_speaker("Max", geschlecht="m", altersgruppe="60+",
+                          dialektregion="Mostviertel") == "01"
+    assert ds.add_speaker("Anna", geschlecht="keine Aussage") == "02"
+    assert list(ds.speakers) == ["01", "02"]
+    assert ds.speakers["01"].dialektregion == "Mostviertel"
+    assert ds.speakers["01"].altersgruppe == "60+"
+    assert ds.speakers["02"].geschlecht == "keine Aussage"
     assert "Max" not in ds.speakers_path.read_text(encoding="utf-8")
-    assert ds.speaker_names == {"S01": "Max", "S02": "Anna"}
-    assert ds.speaker_label("S01") == "Max (S01)"
+    assert ds.speaker_names == {"01": "Max", "02": "Anna"}
+    assert ds.speaker_label("01") == "Max (Teilnehmer 01)"
+    assert ds.speaker_label("09") == "Teilnehmer 09"
+
+
+def test_next_speaker_id():
+    assert next_speaker_id({}) == "01"
+    assert next_speaker_id(["01", "02"]) == "03"
+    assert next_speaker_id(["S01", "S02"]) == "03"     # alte IDs zählen mit
+    assert next_speaker_id(["01", "05"]) == "06"
+    assert next_speaker_id(["99"]) == "100"
+
+
+def test_migrate_teilnehmer_ids(tmp_path):
+    import importlib.util
+    import json
+
+    spec = importlib.util.spec_from_file_location(
+        "migrate", Path(__file__).resolve().parent.parent / "tools" / "migrate_teilnehmer_ids.py")
+    mig = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mig)
+
+    (tmp_path / "speakers.csv").write_text("sprecher;geschlecht\nS01;m\nS02;w\n", encoding="utf-8")
+    (tmp_path / "casts.csv").write_text(
+        "szenario;besetzung;rolle;sprecher\nx;A;Florian Melk;S01\nx;A;Tank;\n", encoding="utf-8")
+    d = tmp_path / "recordings" / "x" / "S01" / "std"
+    d.mkdir(parents=True)
+    (d / "x_03_S01_std_t01.mic.wav").write_bytes(b"")
+    (d / "x_03_S01_std_t01.json").write_text(json.dumps(
+        {"nr": "03", "take": 1, "speaker": "S01",
+         "mic": {"file": "x_03_S01_std_t01.mic.wav"}}), encoding="utf-8")
+
+    mig.migrate_recordings(tmp_path / "recordings", apply=False)   # Probelauf ändert nichts
+    assert d.is_dir()
+    mig.migrate_recordings(tmp_path / "recordings", apply=True)
+    for name in ("speakers.csv", "casts.csv"):
+        mig.migrate_table(tmp_path / name, "sprecher", apply=True)
+
+    new = tmp_path / "recordings" / "x" / "01" / "std"
+    assert sorted(p.name for p in new.iterdir()) == ["x_03_01_std_t01.json",
+                                                     "x_03_01_std_t01.mic.wav"]
+    meta = json.loads((new / "x_03_01_std_t01.json").read_text(encoding="utf-8"))
+    assert meta["speaker"] == "01" and meta["mic"]["file"] == "x_03_01_std_t01.mic.wav"
+    ds = Dataset(tmp_path)
+    ds.reload()
+    assert list(ds.speakers) == ["01", "02"]
+    assert ds.casts[("x", "A")].roles == {"Florian Melk": "01"}
+    assert list(ds.list_takes("x", "01", "std")) == ["03"]
 
 
 def test_cast_for_role_and_assign(tmp_path):
@@ -221,3 +273,17 @@ def test_assign_role_fills_template_row(tmp_path):
     rows = ds.casts_path.read_text(encoding="utf-8").splitlines()
     assert rows == ["szenario;besetzung;rolle;sprecher", "uebung;A;Florian Melk;",
                     f"uebung;A;Kommando Marbach;{sid}"]
+
+
+def test_role_coverage(tmp_path):
+    ds = _dataset_with_scenario(tmp_path)
+    total = len(ds.scenarios["uebung"].roles())
+    assert ds.role_coverage("uebung") == (0, total)
+    maxi, anna = ds.add_speaker("Max"), ds.add_speaker("Anna")
+    ds.assign_role("uebung", "A", "Florian Melk", maxi)
+    ds.assign_role("uebung", "B", "Florian Melk", anna)    # gleiche Rolle zählt einmal
+    assert ds.role_coverage("uebung") == (1, total)
+    for i, role in enumerate(ds.scenarios["uebung"].roles()):
+        ds.assign_role("uebung", "C", role, [maxi, anna][i % 2])
+    assert ds.role_coverage("uebung") == (total, total)
+    assert ds.role_coverage("gibtsnicht") == (0, 0)

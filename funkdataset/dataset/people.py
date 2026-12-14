@@ -1,14 +1,18 @@
 """Sprecher (``speakers.csv``) und Besetzungen (``casts.csv``).
 
-speakers.csv – ein Sprecher pro Zeile, pseudonymisiert (keine Klarnamen!):
+speakers.csv – eine Person pro Zeile, anonymisiert über die Teilnehmer-ID
+(01, 02 …; keine Klarnamen!):
 
     sprecher*;geschlecht;altersgruppe;dialektregion;notiz
-    S01;m;30-39;Mostviertel;
+    01;m;30-39;Mostviertel;
+
+Geschlecht: w, m, d, keine Aussage. Altersgruppe: 18-29, 30-39, 40-49, 50-59,
+60+. Dialektregion ist Freitext. Ältere IDs (S01 …) werden weiter gelesen.
 
 casts.csv – welche Person welche Rolle in welchem Szenario spricht:
 
     szenario*;besetzung;rolle*;sprecher*
-    hochwasser_donau;A;Florian Melk;S01
+    hochwasser_donau;A;Florian Melk;01
 
 Zeilen mit leerem ``sprecher`` gelten als „noch nicht vergeben“.
 ``besetzung`` (Standard „A“) erlaubt später, dasselbe Szenario mit einer
@@ -31,6 +35,10 @@ DEFAULT_CAST = "A"
 SPEAKER_HEADER = ["sprecher", "geschlecht", "altersgruppe", "dialektregion", "notiz"]
 CAST_HEADER = ["szenario", "besetzung", "rolle", "sprecher"]
 NAMES_HEADER = ["sprecher", "name"]
+
+# Auswahlwerte für Geschlecht und Altersgruppe (leer = nicht angegeben)
+GENDERS = ["w", "m", "d", "keine Aussage"]
+AGE_GROUPS = ["18-29", "30-39", "40-49", "50-59", "60+"]
 
 
 @dataclass(frozen=True)
@@ -87,7 +95,7 @@ def load_speakers(path: Path) -> dict[str, Speaker]:
 
 
 def load_speaker_names(path: Path) -> dict[str, str]:
-    """Vertrauliche Zuordnung Pseudonym -> Klarname (nur lokal, nie pushen)."""
+    """Vertrauliche Zuordnung Teilnehmer-ID -> Klarname (nur lokal, nie pushen)."""
     if not path.exists():
         return {}
     return {row["sprecher"]: row.get("name", "")
@@ -95,11 +103,16 @@ def load_speaker_names(path: Path) -> dict[str, str]:
 
 
 def next_speaker_id(existing: list[str] | set[str] | dict) -> str:
-    """Nächste freie ID nach dem Schema S01, S02 …"""
-    n = 1
-    while f"S{n:02d}" in existing:
-        n += 1
-    return f"S{n:02d}"
+    """Nächste Teilnehmer-ID nach dem Schema 01, 02 … (höchste Nummer + 1).
+
+    Alte IDs im Schema S01 zählen mit, damit keine Nummer doppelt vergeben wird.
+    """
+    highest = 0
+    for sid in existing:
+        m = re.fullmatch(r"S?(\d+)", sid)
+        if m:
+            highest = max(highest, int(m.group(1)))
+    return f"{highest + 1:02d}"
 
 
 def next_cast_id(existing: list[str]) -> str:

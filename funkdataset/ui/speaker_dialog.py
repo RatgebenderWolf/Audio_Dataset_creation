@@ -7,9 +7,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import texts
-
-GENDERS = ["", "m", "w", "d"]
-AGE_GROUPS = ["", "18-29", "30-39", "40-49", "50-59", "60-69", "70+"]
+from ..dataset.people import AGE_GROUPS, GENDERS
 
 
 class SpeakerDialog(QDialog):
@@ -21,13 +19,13 @@ class SpeakerDialog(QDialog):
         form = QFormLayout()
         self.name_edit = QLineEdit()
         self.name_edit.setPlaceholderText(texts.SPEAKER_NAME_PLACEHOLDER)
-        self.gender_box = QComboBox()
-        self.gender_box.addItems(GENDERS)
-        self.age_box = QComboBox()
-        self.age_box.addItems(AGE_GROUPS)
+        self.gender_box = self._choice(GENDERS)
+        self.age_box = self._choice(AGE_GROUPS)
         self.region_edit = QLineEdit()
         self.region_edit.setPlaceholderText(texts.SPEAKER_REGION_PLACEHOLDER)
-        form.addRow(texts.SPEAKER_ID_LABEL, QLabel(next_id))
+        id_label = QLabel(next_id)
+        id_label.setStyleSheet("font-weight: bold;")
+        form.addRow(texts.SPEAKER_ID_LABEL, id_label)
         form.addRow(texts.SPEAKER_NAME_LABEL, self.name_edit)
         form.addRow(texts.SPEAKER_GENDER_LABEL, self.gender_box)
         form.addRow(texts.SPEAKER_AGE_LABEL, self.age_box)
@@ -48,6 +46,15 @@ class SpeakerDialog(QDialog):
         ok = self._buttons.button(QDialogButtonBox.StandardButton.Ok)
         ok.setEnabled(False)
         self.name_edit.textChanged.connect(lambda t: ok.setEnabled(bool(t.strip())))
+
+    @staticmethod
+    def _choice(items: list[str]) -> QComboBox:
+        """Auswahlliste ohne Vorauswahl (leer = nicht angegeben)."""
+        box = QComboBox()
+        box.addItems(items)
+        box.setPlaceholderText(texts.SPEAKER_CHOOSE_PLACEHOLDER)
+        box.setCurrentIndex(-1)
+        return box
 
     def values(self) -> dict[str, str]:
         return {

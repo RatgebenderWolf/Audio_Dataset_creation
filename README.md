@@ -59,9 +59,10 @@ Aufnahmen (`recordings/`), Exporte (`export/`) und `speakers.csv` sind per
 1. **Szenario** als CSV nach `Funk_Datensatz/scenarios/` legen
    (Format: [docs/dateiformate.md](docs/dateiformate.md), Beispiel: [`examples/`](examples/);
    neue Szenarien schreiben: [docs/szenarien_erstellen.md](docs/szenarien_erstellen.md)).
-2. **Sprecher** im Tool mit **„+ Sprecher“** anlegen. Der Name bleibt lokal in
-   `sprecher_klarnamen.csv` (nicht gepusht), im Datensatz steht nur das
-   Pseudonym S01, S02 ….
+2. **Sprecher** im Tool mit **„+ Sprecher“** anlegen (Name, Geschlecht, Altersgruppe,
+   Dialektregion). Der Name bleibt lokal in `sprecher_klarnamen.csv` (nicht gepusht),
+   im Datensatz steht nur die anonymisierte **Teilnehmer-ID** 01, 02 …; im Tool
+   erscheint „Name (Teilnehmer 01)“.
 3. Im Tool Szenario, Sprecher, **Rolle** und Variante wählen. Der Teleprompter
    zeigt nur die Funksprüche dieser Rolle. Die Besetzung (`casts.csv`) pflegt
    das Tool beim ersten Aufnehmen selbst:

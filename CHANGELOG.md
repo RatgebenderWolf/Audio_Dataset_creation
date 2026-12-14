@@ -2,6 +2,29 @@
 
 Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [0.1.3] – 2026-12-14
+
+### Geändert
+- **Teilnehmer-ID** statt Pseudonym: Jede Person bekommt eine anonymisierte
+  Teilnehmer-ID im Schema `01`, `02`, `03` … (vorher `S01`, `S02` …). Sie steht
+  in Dateinamen, Tabellen und Export. Im Tool erscheint sie als
+  „Name (Teilnehmer 01)“, im Dialog „+ Sprecher“ wird die neue ID angezeigt.
+- Auswahlwerte im Dialog „+ Sprecher“:
+  - Geschlecht: `w`, `m`, `d`, `keine Aussage`
+  - Altersgruppe: `18-29`, `30-39`, `40-49`, `50-59`, `60+`
+  - Dialektregion bleibt ein Freitextfeld.
+  Beide Auswahllisten starten ohne Vorauswahl („bitte wählen“).
+
+### Hinzugefügt
+- Rollenabdeckung in der Szenario-Auswahl: Ein Farbpunkt zeigt, ob schon jede
+  Rolle mindestens einmal besetzt ist (grün), nur ein Teil (gelb) oder noch
+  nichts aufgenommen wurde (kein Punkt), dazu „· 3/7 Rollen besetzt“. Grundlage
+  ist `casts.csv`; die Anzeige aktualisiert sich beim ersten Aufnehmen einer Rolle.
+- `tools/migrate_teilnehmer_ids.py` stellt einen bestehenden Datensatz von
+  `S01` … auf `01` … um (`speakers.csv`, `sprecher_klarnamen.csv`, `casts.csv`,
+  Ordner und Dateinamen in `recordings/`, Take-JSONs). Ohne `--apply` nur
+  Probelauf. Danach neu exportieren. Alte IDs werden weiterhin gelesen.
+
 ## [0.1.2] – 2026-12-13
 
 ### Hinzugefügt

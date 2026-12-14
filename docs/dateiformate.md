@@ -38,10 +38,18 @@ Buchstaben, Ziffern, `_`, `-`; z. B. `hochwasser_donau.csv`).
 
 ```
 sprecher;geschlecht;altersgruppe;dialektregion;notiz
-S01;m;30-39;Mostviertel;
+01;m;30-39;Mostviertel;
+02;keine Aussage;60+;Waldviertel;
 ```
 
-Nur Pseudonyme – **keine Klarnamen**. Die Zuordnung Pseudonym ↔ Person steht
+| Spalte | Werte |
+|---|---|
+| `sprecher` | **Teilnehmer-ID** `01`, `02` … (anonymisiert, vom Tool vergeben) |
+| `geschlecht` | `w`, `m`, `d`, `keine Aussage` (leer = nicht erfasst) |
+| `altersgruppe` | `18-29`, `30-39`, `40-49`, `50-59`, `60+` (leer = nicht erfasst) |
+| `dialektregion` | Freitext, z. B. `Mostviertel` |
+
+Nur Teilnehmer-IDs – **keine Klarnamen**. Die Zuordnung Teilnehmer-ID ↔ Person steht
 getrennt in `sprecher_klarnamen.csv` (`sprecher;name`); diese Datei ist per
 `.gitignore` ausgeschlossen und wird nie gepusht.
 
@@ -49,8 +57,8 @@ getrennt in `sprecher_klarnamen.csv` (`sprecher;name`); diese Datei ist per
 
 ```
 szenario;besetzung;rolle;sprecher
-hochwasser_donau;A;Florian Melk;S01
-hochwasser_donau;A;Kommando Marbach;S02
+hochwasser_donau;A;Florian Melk;01
+hochwasser_donau;A;Kommando Marbach;02
 ```
 
 * **Wird vom Tool gepflegt:** Wählt ein Sprecher eine Rolle und nimmt auf, trägt
@@ -92,7 +100,7 @@ abschaltbar über `SAVE_FULL_IQ` in `funkdataset/config.py`).
 
 ```json
 {
-  "scenario": "hochwasser_donau", "nr": "13", "speaker": "S02", "variant": "std",
+  "scenario": "hochwasser_donau", "nr": "13", "speaker": "02", "variant": "std",
   "take": 2, "rolle": "Kommando Marbach", "funkstelle": "Einsatzleitung Marbach",
   "text": "Hier Einsatzleitung Marbach — Lagemeldung: …",
   "recorded_at": "2026-10-20T14:03:11", "rejected": false,

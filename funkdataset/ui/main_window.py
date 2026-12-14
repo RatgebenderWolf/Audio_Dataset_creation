@@ -20,7 +20,9 @@ from pathlib import Path
 from typing import Callable
 
 from PySide6.QtCore import QObject, Qt, QTimer, Signal, Slot
-from PySide6.QtGui import QDesktopServices, QFont, QKeySequence, QShortcut
+from PySide6.QtGui import (
+    QColor, QDesktopServices, QFont, QIcon, QKeySequence, QPainter, QPixmap, QShortcut,
+)
 from PySide6.QtCore import QUrl
 from PySide6.QtWidgets import (
     QCheckBox, QComboBox, QFileDialog, QFormLayout, QFrame, QGroupBox,
@@ -39,6 +41,21 @@ from ..settings import Settings
 from .speaker_dialog import SpeakerDialog
 
 STATUS_COLORS = {OK: "#2e7d32", WARN: "#b26a00", ERROR: "#c62828", MISSING: "#757575"}
+COVERAGE_COLORS = {"partial": "#f2c200", "full": "#2e7d32"}
+
+
+def _dot_icon(color: str | None, size: int = 12) -> QIcon:
+    """Runder Farbpunkt; ``None`` = durchsichtig (hält die Einrückung gleich)."""
+    pix = QPixmap(size, size)
+    pix.fill(Qt.GlobalColor.transparent)
+    if color:
+        p = QPainter(pix)
+        p.setRenderHint(QPainter.RenderHint.Antialiasing)
+        p.setPen(QColor(color).darker(130))
+        p.setBrush(QColor(color))
+        p.drawEllipse(1, 1, size - 2, size - 2)
+        p.end()
+    return QIcon(pix)
 
 
 def effective_status(take: Take | None, line: Line) -> tuple[str, list[str]]:
@@ -115,6 +132,7 @@ class MainWindow(QMainWindow):
         # --- Auswahlzeile ---------------------------------------------------
         top = QHBoxLayout()
         self._scenario_box = QComboBox()
+        self._scenario_box.setToolTip(texts.TIP_SCENARIO_COVERAGE)
         self._speaker_box = QComboBox()
         self._new_speaker_btn = QPushButton(texts.BTN_NEW_SPEAKER)
         self._new_speaker_btn.clicked.connect(self._new_speaker)
@@ -482,14 +500,32 @@ class MainWindow(QMainWindow):
         self._loading = True
         want = self._scenario_box.currentData() or self._settings.get("scenario", "")
         self._scenario_box.clear()
-        for sid, sc in sorted(self._ds.scenarios.items()):
-            self._scenario_box.addItem(f"{sid}  ({len(sc.lines)} Sprüche, {sc.word_count} Wörter)", sid)
+        for sid in sorted(self._ds.scenarios):
+            self._scenario_box.addItem("", sid)
+        self._refresh_scenario_labels()
         idx = self._scenario_box.findData(want)
         self._scenario_box.setCurrentIndex(max(0, idx) if self._scenario_box.count() else -1)
         self._variant_box.setCurrentIndex(
             max(0, self._variant_box.findData(self._settings.get("variant", "std"))))
         self._loading = False
         self._fill_speakers(initial)
+
+    def _refresh_scenario_labels(self) -> None:
+        """Szenariotext + Farbpunkt: wie viele Rollen sind schon besetzt?"""
+        for i in range(self._scenario_box.count()):
+            sid = self._scenario_box.itemData(i)
+            sc = self._ds.scenarios.get(sid)
+            if sc is None:
+                continue
+            taken, total = self._ds.role_coverage(sid)
+            text = texts.LABEL_SCENARIO_ITEM.format(sid=sid, lines=len(sc.lines),
+                                                    words=sc.word_count)
+            color = None
+            if taken:
+                text += texts.LABEL_SCENARIO_COVERAGE.format(taken=taken, total=total)
+                color = COVERAGE_COLORS["full" if taken >= total else "partial"]
+            self._scenario_box.setItemText(i, text)
+            self._scenario_box.setItemIcon(i, _dot_icon(color))
 
     def _scenario(self) -> Scenario | None:
         return self._ds.scenarios.get(self._scenario_box.currentData() or "")
@@ -822,6 +858,7 @@ class MainWindow(QMainWindow):
                 QMessageBox.critical(self, texts.ERR_TITLE, texts.ERR_ASSIGN.format(detail=exc))
                 return
             self._refresh_role_labels()
+            self._refresh_scenario_labels()
         try:
             self._session.start(sc.id, line, speaker,
                                 self._variant_box.currentData(), cast.id)
